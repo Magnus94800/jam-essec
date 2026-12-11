@@ -2,7 +2,7 @@
 
 Site de **JAM**, l'association des musiciens de l'ESSEC (live since 1980).
 
-Site statique (HTML / CSS / JS), sans build : GSAP + ScrollTrigger + Lenis chargés depuis un CDN.
+Site statique (HTML / CSS / JS), sans build : GSAP (ScrollTrigger, Draggable) chargé depuis un CDN. DA pop / collage : aplats saturés, éclats, photos détourées, tickets et polaroids déplaçables.
 
 ## Lancer en local
 
