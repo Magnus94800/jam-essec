@@ -283,9 +283,24 @@
   ],
   "live": [
     {
-      "video": "video/louvre.mp4",
-      "image": "video/louvre.webp",
-      "alt": "guitare et chant"
+      "video": "video/campus.mp4",
+      "image": "video/campus.webp",
+      "alt": "saxophone et chant sur scène"
+    },
+    {
+      "video": "video/soiree.mp4",
+      "image": "video/soiree.webp",
+      "alt": "deux chanteuses en robe de soirée au gala"
+    },
+    {
+      "video": "video/projecteurs.mp4",
+      "image": "video/projecteurs.webp",
+      "alt": "chanteuse et groupe sous les projecteurs"
+    },
+    {
+      "video": "video/cocktail.mp4",
+      "image": "video/cocktail.webp",
+      "alt": "duo de chanteuses en entreprise"
     },
     {
       "video": "video/fete.mp4",
@@ -293,19 +308,9 @@
       "alt": "concert devant la foule"
     },
     {
-      "video": "video/duo.mp4",
-      "image": "video/duo.webp",
-      "alt": "duo de chanteurs et groupe"
-    },
-    {
-      "video": "video/salle.mp4",
-      "image": "video/salle.webp",
-      "alt": "le groupe face à une salle pleine"
-    },
-    {
-      "video": "video/saxo.mp4",
-      "image": "video/saxo.webp",
-      "alt": "saxophone au milieu du public"
+      "video": "video/louvre.mp4",
+      "image": "video/louvre.webp",
+      "alt": "guitare et chant"
     }
   ]
 }
