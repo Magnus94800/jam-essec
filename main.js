@@ -63,13 +63,13 @@
       el("span", { className: "eq" }, el("i"), el("i"), el("i")), label));
     b.setAttribute("aria-label", `Écouter JAM : ${d.alt}`);
     b.setAttribute("aria-pressed", "false");
-    const li = el("li", { className: d.large ? "strip wide" : "strip" }, b);
+    const li = el("li", { className: "strip" }, b);
     li.sound = (on) => {
       v.muted = !on;
       li.classList.toggle("on", on);
       b.setAttribute("aria-pressed", on);
       label.textContent = on ? "Couper le son" : "Écouter";
-      wall();
+      li.parentNode.classList.toggle("play", !!$(".strip.on"));
     };
     b.addEventListener("click", () => {
       const on = v.muted || v.paused;
@@ -139,44 +139,6 @@
     form.addEventListener("submit", (e) => e.preventDefault());
     sum();
   }
-
-  /* Mur de vidéos : deux vidéos larges se partagent une colonne ; celle qu'on écoute prend plus de place */
-  function wall() {
-    const ul = $(".strips");
-    const cols = [];
-    const rows = [1, 1];
-    let half = 0; // 1 = la colonne attend sa deuxième vidéo large
-    $$(".strip", ul).forEach((s) => {
-      const on = s.classList.contains("on");
-      const wide = s.classList.contains("wide");
-      if (!wide || !half) cols.push(wide ? 1.6 : 1);
-      if (on) cols[cols.length - 1] *= 1.5;
-      if (on && wide) rows[half] = 1.7;
-      half = wide && !half ? 1 : 0;
-    });
-    ul.style.setProperty("--cols", cols.map((n) => `${n}fr`).join(" "));
-    ul.style.setProperty("--rows", rows.map((n) => `${n}fr`).join(" "));
-    ul.classList.toggle("play", !!$(".strip.on", ul));
-  }
-  wall();
-
-  /* Égaliseur derrière le titre : niveaux calculés à l'avance (video/niveaux.json), 12 par seconde */
-  const bars = $(".bars");
-  bars.append(...Array.from({ length: 20 }, () => el("i")));
-  let levels, dancing;
-  function dance() {
-    const s = $(".strip.on") || $$(".strip").find((x) => !$("video", x).paused);
-    const row = s && levels?.[$("video", s).dataset.src]?.[Math.floor($("video", s).currentTime * 12)];
-    if (!row) return;
-    const size = s.classList.contains("on") ? 0.095 : 0.045; // discret tant qu'on n'écoute pas
-    [...bars.children].forEach((b, i) => { b.style.transform = `scaleY(${(0.1 + row[i] * size).toFixed(2)})`; });
-  }
-  new IntersectionObserver(([e]) => {
-    clearInterval(dancing);
-    if (!e.isIntersecting) return;
-    levels ??= fetch("video/niveaux.json").then((r) => r.json()).then((d) => { levels = d; }).catch(() => {}) && {};
-    dancing = setInterval(dance, 83);
-  }).observe($(".live"));
 
   /* Vidéos : chargées et lues seulement quand on les voit, arrêtées dès qu'on s'éloigne */
   const auto = !matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData;

@@ -283,26 +283,9 @@
   ],
   "live": [
     {
-      "video": "video/gala.mp4",
-      "image": "video/gala.webp",
-      "alt": "batterie au gala"
-    },
-    {
-      "video": "video/bar.mp4",
-      "image": "video/bar.webp",
-      "alt": "saxophone et trombone dans un bar"
-    },
-    {
-      "video": "video/groupe.mp4",
-      "image": "video/groupe.webp",
-      "alt": "le groupe sur scène",
-      "large": true
-    },
-    {
-      "video": "video/ey.mp4",
-      "image": "video/ey.webp",
-      "alt": "deux chanteuses, guitare et basse",
-      "large": true
+      "video": "video/louvre.mp4",
+      "image": "video/louvre.webp",
+      "alt": "guitare et chant"
     },
     {
       "video": "video/fete.mp4",
@@ -310,9 +293,19 @@
       "alt": "concert devant la foule"
     },
     {
-      "video": "video/louvre.mp4",
-      "image": "video/louvre.webp",
-      "alt": "guitare et chant"
+      "video": "video/duo.mp4",
+      "image": "video/duo.webp",
+      "alt": "duo de chanteurs et groupe"
+    },
+    {
+      "video": "video/salle.mp4",
+      "image": "video/salle.webp",
+      "alt": "le groupe face à une salle pleine"
+    },
+    {
+      "video": "video/saxo.mp4",
+      "image": "video/saxo.webp",
+      "alt": "saxophone au milieu du public"
     }
   ]
 }
