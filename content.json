@@ -31,14 +31,6 @@
     {
       "image": "img/affiche-fete-musique.webp",
       "titre": "Fête de la musique"
-    },
-    {
-      "image": "img/affiche-open-stage.webp",
-      "titre": "Soirée Open Stage"
-    },
-    {
-      "image": "img/affiche-rentree.webp",
-      "titre": "Programme de rentrée"
     }
   ],
   "photos": [
@@ -73,8 +65,8 @@
       "filtre": "nb"
     },
     {
-      "image": "img/galerie-cuivres.webp",
-      "alt": "Saxophone et trompette de JAM sous les lumières rouges",
+      "image": "img/galerie-chant-rouge.webp",
+      "alt": "Chanteuse de JAM entourée de ses guitaristes",
       "format": "large",
       "filtre": "vif"
     },
@@ -136,61 +128,58 @@
   "lieux": [
     {
       "titre": "EY",
-      "logo": "img/logos/ey.png",
+      "logo": "img/logos/ey.png?v=2",
       "couleur": true
     },
     {
       "titre": "Huawei",
-      "logo": "img/logos/huawei.png"
+      "logo": "img/logos/huawei.png?v=2"
     },
     {
       "titre": "InterContinental",
-      "logo": "img/logos/intercontinental.svg"
+      "logo": "img/logos/intercontinental.svg?v=3"
     },
     {
       "titre": "HEC Paris",
-      "logo": "img/logos/hec.png"
+      "logo": "img/logos/hec.png?v=2"
     },
     {
       "titre": "Paname Brewing Company",
-      "logo": "img/logos/paname.png"
+      "logo": "img/logos/paname.png?v=2"
     },
     {
       "titre": "O'Sullivans",
-      "logo": "img/logos/osullivans.png"
+      "logo": "img/logos/osullivans.png?v=2"
     },
     {
       "titre": "Déclic Café"
     },
     {
       "titre": "ESSEC",
-      "logo": "img/logos/essec.svg"
+      "logo": "img/logos/essec.svg?v=2"
     }
   ],
   "ambiances": [
     {
       "titre": "Gala",
       "image": "img/salle-gala.webp",
-      "alt": "Public bras levés devant JAM au Gala de l'ESSEC",
-      "cadrage": "50% 60%"
+      "alt": "Public bras levés devant JAM au Gala de l'ESSEC"
     },
     {
       "titre": "Bar",
       "image": "img/salle-bar.webp",
-      "alt": "Public qui chante avec JAM au Paname Brewing Company",
-      "cadrage": "60% 45%"
+      "alt": "Public qui chante avec JAM au Paname Brewing Company"
     },
     {
-      "titre": "Cocktail",
+      "titre": "Entreprise",
       "image": "img/salle-entreprise.webp",
-      "alt": "Chanteuse et guitariste de JAM lors d'une soirée chez EY",
-      "cadrage": "60% 30%"
+      "alt": "Bassiste de JAM en chemise et cravate lors d'une soirée chez EY",
+      "cadrage": "50% 0%"
     },
     {
       "titre": "Scène",
       "image": "img/salle-scene.webp",
-      "alt": "JAM sur scène sous des lumières rouges",
-      "cadrage": "50% 45%"
+      "alt": "Saxophones et trompette de JAM sur scène sous des lumières rouges"
     }
   ],
   "tarifs": {
@@ -236,7 +225,7 @@
     {
       "titre": "Guitare",
       "image": "img/inst-guitare.webp",
-      "cadrage": "55% 50%"
+      "cadrage": "45% 50%"
     },
     {
       "titre": "Saxophone",
@@ -246,7 +235,7 @@
     {
       "titre": "Basse",
       "image": "img/inst-basse.webp",
-      "cadrage": "45% 50%"
+      "cadrage": "55% 50%"
     },
     {
       "titre": "Trompette",

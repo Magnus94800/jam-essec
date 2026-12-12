@@ -10,22 +10,21 @@
   <meta property="og:image" content="https://magnus94800.github.io/jam-essec/img/share.jpg" />
   <meta name="theme-color" content="#e3170a" />
   <link rel="icon" href="img/logo.png" />
-  <link rel="preload" href="content.json" as="fetch" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="style.css?v=15" />
 </head>
 <body>
 <!-- Les photos, affiches et listes viennent de content.json. -->
 
 <header class="nav">
-  <a href="#top" class="brand">JAM ESSEC</a>
+  <a href="#top" class="brand"><img src="img/logo-nav.webp" alt="JAM ESSEC, accueil" width="300" height="347" /></a>
   <nav>
     <a href="#affiches">Affiches</a>
-    <a href="#lieux">Lieux</a>
-    <a href="#tarifs">Tarifs</a>
     <a href="#photos">Photos</a>
+    <a href="#lieux">Références</a>
+    <a href="#tarifs">Tarifs</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -36,6 +35,8 @@
   <h1 class="logo" aria-label="JAM"><span>J</span><span>A</span><span>M</span></h1>
   <img class="hero-cut sticker" data-content="accueil" alt="" />
 </section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-in"></div></div>
 
 <section class="affiches" id="affiches">
   <div class="run">
@@ -49,17 +50,29 @@
   <img class="about-cut sticker" data-content="equipe" alt="" loading="lazy" />
 </section>
 
+<section class="band" id="musiciens">
+  <h2 class="title">À chacun son son</h2>
+  <ul class="slices" data-list="instruments"></ul>
+</section>
+
+<section class="adapt" id="ambiances">
+  <div class="adapt-side">
+    <h2 class="title">On s'adapte à tout</h2>
+    <ul class="adapt-names" id="adapt-names" aria-hidden="true"></ul>
+  </div>
+  <div class="rooms" data-list="ambiances"></div>
+</section>
+
+<section class="photos" id="photos">
+  <h2 class="title">En images</h2>
+  <div class="reels" id="reels"></div>
+</section>
+
 <section class="clients" id="lieux">
   <div class="clients-bg" data-list="lieuxFond" aria-hidden="true"></div>
   <h2 class="title">Ils ont récemment fait appel à JAM&nbsp;:</h2>
   <ul class="logos" data-list="lieux"></ul>
-</section>
-
-<section class="adapt" id="ambiances" data-list="ambiances"></section>
-
-<section class="band" id="instruments">
-  <h2 class="title">Plus de 10 instruments</h2>
-  <ul class="slices" data-list="instruments"></ul>
+  <p class="more">Et bien d'autres encore</p>
 </section>
 
 <section class="prices" id="tarifs">
@@ -74,11 +87,6 @@
     <p class="total-detail" id="q-detail"></p>
     <p class="total-note">Tarif indicatif, à confirmer avec nous. Vous pouvez ajouter une contribution libre&nbsp;: les musiciens ne touchent rien, tout va au matériel et à la vie de l'asso.</p>
   </div>
-</section>
-
-<section class="photos" id="photos">
-  <h2 class="title">En images</h2>
-  <div class="reels" id="reels"></div>
 </section>
 
 <section class="contact" id="contact">
@@ -104,6 +112,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="main.js?v=13"></script>
+<script src="main.js?v=14"></script>
 </body>
 </html>

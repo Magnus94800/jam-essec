@@ -21,7 +21,7 @@ déposer l'image dans `img/`, puis ajouter une ligne en haut de la liste `affich
 - `affiches` : `image` et `titre` (le titre n'est pas affiché, il sert aux lecteurs d'écran)
 - `lieux` : les logos, passés en blanc automatiquement (`couleur: true` garde les couleurs) ; sans `logo`, le nom s'affiche
 - `lieuxFond` : les deux photos en fond des logos
-- `ambiances` : les photos plein écran de « On s'adapte à tout »
+- `ambiances` : les photos de « On s'adapte à tout », affichées entières
 - `instruments` : `cadrage` règle la partie visible de la photo (`"40% 50%"`)
 - `tarifs` : prix repris de la plaquette 2024-2025, à confirmer par le bureau
 - `contact` : grande photo du bas de page
