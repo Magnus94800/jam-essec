@@ -59,9 +59,9 @@
     v.setAttribute("muted", ""); // Safari lit l'attribut pour autoriser la lecture automatique
     v.dataset.src = d.video;
     const label = el("span", { textContent: "Écouter" });
-    const b = el("button", { type: "button" }, v, el("span", { className: "strip-text" }, d.titre,
-      el("span", { className: "strip-sound" }, el("span", { className: "eq" }, el("i"), el("i"), el("i")), label)));
-    b.setAttribute("aria-label", `Écouter JAM : ${d.titre}`);
+    const b = el("button", { type: "button" }, v, el("span", { className: "strip-sound" },
+      el("span", { className: "eq" }, el("i"), el("i"), el("i")), label));
+    b.setAttribute("aria-label", `Écouter JAM : ${d.alt}`);
     b.setAttribute("aria-pressed", "false");
     const li = el("li", { className: "strip" }, b);
     li.sound = (on) => {
@@ -229,7 +229,7 @@
 
   /* En live : les bandes montent l'une après l'autre (écrans larges seulement) */
   gsap.matchMedia().add("(min-aspect-ratio: 1/1)", () => {
-    gsap.fromTo(".strip", { yPercent: (i) => 20 + i * 22 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".live", start: "top 90%", end: () => `top ${bar() + 40}px`, scrub: 0.25, invalidateOnRefresh: true } });
+    gsap.fromTo(".strip", { yPercent: (i) => 20 + i * 15 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".live", start: "top 90%", end: () => `top ${bar() + 40}px`, scrub: 0.25, invalidateOnRefresh: true } });
   });
 
   /* Galerie : le titre traverse l'écran, les bandes glissent en sens inverse */

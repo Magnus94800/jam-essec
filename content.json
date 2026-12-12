@@ -103,14 +103,14 @@
       "filtre": "vif"
     },
     {
-      "image": "img/galerie-comptoir.webp?v=10",
-      "alt": "JAM au milieu du public dans un bar",
+      "image": "img/galerie-guitare-bar.webp",
+      "alt": "Guitariste de JAM dans un bar",
       "format": "large",
       "filtre": "vif"
     },
     {
-      "image": "img/galerie-trio.webp?v=10",
-      "alt": "Trio de JAM sur scène",
+      "image": "img/galerie-groupe.webp",
+      "alt": "Le groupe JAM au complet sur scène",
       "format": "large",
       "filtre": "rouge"
     },
@@ -187,18 +187,18 @@
     },
     {
       "titre": "Bar",
-      "image": "img/salle-bar.webp?v=11",
-      "alt": "Chanteuse et chanteur de JAM à pleine voix dans un bar"
+      "image": "img/salle-bar.webp?v=12",
+      "alt": "Guitariste, saxophoniste et tromboniste de JAM au milieu du public d'un bar"
     },
     {
       "titre": "Entreprise",
-      "image": "img/salle-entreprise.webp?v=11",
-      "alt": "Chanteuse et bassiste de JAM en concert dans les locaux d'EY"
+      "image": "img/salle-entreprise.webp?v=12",
+      "alt": "Deux chanteuses, un guitariste et un bassiste de JAM dans les locaux d'EY"
     },
     {
       "titre": "Scène",
-      "image": "img/salle-scene.webp?v=11",
-      "alt": "Trompettiste, bassiste et chanteuse de JAM sur scène"
+      "image": "img/salle-scene.webp?v=12",
+      "alt": "Guitaristes et batteur de JAM sous les projecteurs"
     }
   ],
   "tarifs": {
@@ -283,24 +283,34 @@
   ],
   "live": [
     {
-      "titre": "Gala de l'ESSEC",
-      "video": "video/live-gala.mp4",
-      "image": "video/live-gala.webp"
+      "video": "video/sax.mp4",
+      "image": "video/sax.webp",
+      "alt": "saxophone"
     },
     {
-      "titre": "Paname Brewing",
-      "video": "video/live-bar.mp4",
-      "image": "video/live-bar.webp"
+      "video": "video/guitare.mp4",
+      "image": "video/guitare.webp",
+      "alt": "guitare"
     },
     {
-      "titre": "Fête de la musique",
-      "video": "video/live-fete.mp4",
-      "image": "video/live-fete.webp"
+      "video": "video/chant.mp4",
+      "image": "video/chant.webp",
+      "alt": "chant"
     },
     {
-      "titre": "Gala de l'École du Louvre",
-      "video": "video/live-louvre.mp4",
-      "image": "video/live-louvre.webp"
+      "video": "video/basse.mp4",
+      "image": "video/basse.webp",
+      "alt": "basse"
+    },
+    {
+      "video": "video/scene.mp4",
+      "image": "video/scene.webp",
+      "alt": "basse sur scène"
+    },
+    {
+      "video": "video/voix.mp4",
+      "image": "video/voix.webp",
+      "alt": "voix"
     }
   ]
 }

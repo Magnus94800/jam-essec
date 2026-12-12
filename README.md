@@ -17,7 +17,7 @@ puis ouvrir http://localhost:8000
 Photos, affiches et listes de concerts sont dans `content.json`. Pour ajouter une affiche :
 déposer l'image dans `img/`, puis ajouter une ligne en haut de la liste `affiches`.
 
-- `live` : vidéos de concert verticales (MP4 H.264 576×1024, 10 à 15 s, 3 Mo au plus) avec leur image d'attente
+- `live` : vidéos de concert verticales (MP4 H.264 576×1024, 7 à 15 s, 2 Mo au plus) avec leur image d'attente
 - `accueil` : images détourées (WebP transparent, contour blanc inclus)
 - `affiches` : `image` et `titre` (le titre n'est pas affiché, il sert aux lecteurs d'écran)
 - `lieux` : les logos, passés en blanc automatiquement (`couleur: true` garde les couleurs) ; sans `logo`, le nom s'affiche
