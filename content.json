@@ -1,125 +1,153 @@
 {
   "accueil": {
-    "image": "img/cut-loop.webp",
-    "alt": "Le groupe JAM au Loop, t-shirt de l'asso en main"
+    "image": "img/cut-loop.webp?v=10",
+    "alt": "Le groupe JAM au Loop, t-shirt de l'asso en main",
+    "taille": [
+      1500,
+      852
+    ]
   },
   "equipe": {
-    "image": "img/cut-team.webp",
-    "alt": "Toute l'équipe de JAM avec ses instruments"
+    "image": "img/cut-team.webp?v=10",
+    "alt": "Toute l'équipe de JAM avec ses instruments",
+    "taille": [
+      1400,
+      1110
+    ]
   },
   "contact": {
-    "image": "img/loop-trio.webp",
+    "image": "img/loop-trio.webp?v=10",
     "alt": "Trois musiciens de JAM guitares levées sur la scène du Loop"
   },
   "affiches": [
     {
-      "image": "img/affiche-artys.webp",
-      "titre": "Don't Stop the Arty's"
+      "image": "img/affiche-artys.webp?v=10",
+      "titre": "Don't Stop the Arty's",
+      "taille": [
+        862,
+        1150
+      ]
     },
     {
-      "image": "img/affiche-integrafoys.webp",
-      "titre": "Intégrafoy's"
+      "image": "img/affiche-integrafoys.webp?v=10",
+      "titre": "Intégrafoy's",
+      "taille": [
+        919,
+        1150
+      ]
     },
     {
       "image": "img/affiche-chanson-francaise.webp",
-      "titre": "Best of chanson française au Foy's"
+      "titre": "Best of chanson française au Foy's",
+      "taille": [
+        864,
+        1080
+      ]
     },
     {
-      "image": "img/affiche-shamrock.webp",
-      "titre": "Soirée JAM x Sham"
+      "image": "img/affiche-shamrock.webp?v=10",
+      "titre": "Soirée JAM x Sham",
+      "taille": [
+        920,
+        1150
+      ]
     },
     {
-      "image": "img/affiche-fete-musique.webp",
-      "titre": "Fête de la musique"
+      "image": "img/affiche-fete-musique.webp?v=10",
+      "titre": "Fête de la musique",
+      "taille": [
+        919,
+        1150
+      ]
     }
   ],
   "photos": [
     {
-      "image": "img/oct-guitare.webp",
+      "image": "img/oct-guitare.webp?v=10",
       "alt": "Chanteur et guitariste de JAM",
       "format": "carre",
       "filtre": "rouge"
     },
     {
-      "image": "img/galerie-batterie.webp?v=5",
+      "image": "img/galerie-batterie.webp?v=10",
       "alt": "Batteur de JAM face à la salle du gala",
       "format": "large",
       "filtre": "vif"
     },
     {
-      "image": "img/oct-piano.webp",
+      "image": "img/oct-piano.webp?v=10",
       "alt": "Pianiste de JAM",
       "format": "carre",
       "filtre": "jaune"
     },
     {
-      "image": "img/choeurs.webp?v=5",
+      "image": "img/choeurs.webp?v=10",
       "alt": "Trois chanteuses de JAM au Loop",
       "format": "large",
       "filtre": "rouge"
     },
     {
-      "image": "img/galerie-voix.webp?v=5",
+      "image": "img/galerie-voix.webp?v=10",
       "alt": "Chanteuse de JAM au micro",
       "format": "large",
       "filtre": "nb"
     },
     {
-      "image": "img/galerie-chant-rouge.webp?v=5",
+      "image": "img/galerie-chant-rouge.webp?v=10",
       "alt": "Chanteuse de JAM entourée de ses guitaristes",
       "format": "large",
       "filtre": "vif"
     },
     {
-      "image": "img/oct-batterie.webp",
+      "image": "img/oct-batterie.webp?v=10",
       "alt": "Batteur de JAM tout sourire",
       "format": "carre",
       "filtre": "jaune"
     },
     {
-      "image": "img/galerie-solo.webp?v=5",
+      "image": "img/galerie-solo.webp?v=10",
       "alt": "Solo de guitare de JAM",
       "format": "large",
       "filtre": "vif"
     },
     {
-      "image": "img/galerie-comptoir.webp?v=5",
+      "image": "img/galerie-comptoir.webp?v=10",
       "alt": "JAM au milieu du public dans un bar",
       "format": "large",
       "filtre": "vif"
     },
     {
-      "image": "img/galerie-trio.webp?v=5",
+      "image": "img/galerie-trio.webp?v=10",
       "alt": "Trio de JAM sur scène",
       "format": "large",
       "filtre": "rouge"
     },
     {
-      "image": "img/galerie-micro.webp?v=5",
+      "image": "img/galerie-micro.webp?v=10",
       "alt": "Chanteur de JAM au micro",
       "format": "large",
       "filtre": "jaune"
     },
     {
-      "image": "img/loop-scene.webp?v=5",
+      "image": "img/loop-scene.webp?v=10",
       "alt": "Chanteur, batteur et bassiste de JAM au Loop",
       "format": "large",
       "filtre": "nb"
     },
     {
-      "image": "img/galerie-sax.webp?v=5",
+      "image": "img/galerie-sax.webp?v=10",
       "alt": "Saxophoniste de JAM au gala",
       "format": "large",
       "filtre": "vif"
     },
     {
-      "image": "img/oct-chant.webp",
+      "image": "img/oct-chant.webp?v=10",
       "alt": "Chanteur de JAM sur scène",
       "format": "carre",
       "filtre": "rouge"
     },
     {
-      "image": "img/galerie-duo.webp?v=5",
+      "image": "img/galerie-duo.webp?v=10",
       "alt": "Duo de chanteuses de JAM dans un bar",
       "format": "large",
       "filtre": "vif"
@@ -162,22 +190,22 @@
   "ambiances": [
     {
       "titre": "Gala",
-      "image": "img/salle-gala.webp?v=8",
+      "image": "img/salle-gala.webp?v=10",
       "alt": "Public bras levés devant JAM au Gala de l'ESSEC"
     },
     {
       "titre": "Bar",
-      "image": "img/salle-bar.webp?v=9",
+      "image": "img/salle-bar.webp?v=10",
       "alt": "Saxophoniste de JAM au milieu du public d'un bar"
     },
     {
       "titre": "Entreprise",
-      "image": "img/salle-entreprise.webp?v=8",
+      "image": "img/salle-entreprise.webp?v=10",
       "alt": "JAM en concert dans les locaux d'EY : guitare, chant et basse"
     },
     {
       "titre": "Scène",
-      "image": "img/salle-scene.webp?v=8",
+      "image": "img/salle-scene.webp?v=10",
       "alt": "Le groupe JAM au complet sur scène : trompette, basse, chant, batterie et guitare"
     }
   ],
@@ -212,52 +240,52 @@
       "image": "img/lieu-huawei.webp"
     },
     {
-      "image": "img/lieu-ey.webp"
+      "image": "img/lieu-ey.webp?v=10"
     }
   ],
   "instruments": [
     {
       "titre": "Chant",
-      "image": "img/inst-chant.webp?v=5",
+      "image": "img/inst-chant.webp?v=10",
       "cadrage": "38% 50%"
     },
     {
       "titre": "Guitare",
-      "image": "img/inst-guitare.webp?v=5",
+      "image": "img/inst-guitare.webp?v=10",
       "cadrage": "45% 50%"
     },
     {
       "titre": "Saxophone",
-      "image": "img/inst-saxophone.webp?v=5",
+      "image": "img/inst-saxophone.webp?v=10",
       "cadrage": "45% 50%"
     },
     {
       "titre": "Basse",
-      "image": "img/inst-basse.webp?v=5",
+      "image": "img/inst-basse.webp?v=10",
       "cadrage": "55% 50%"
     },
     {
       "titre": "Trompette",
-      "image": "img/inst-trompette.webp?v=5"
+      "image": "img/inst-trompette.webp?v=10"
     },
     {
       "titre": "Batterie",
-      "image": "img/inst-batterie.webp?v=5",
+      "image": "img/inst-batterie.webp?v=10",
       "cadrage": "50% 50%"
     },
     {
       "titre": "Trombone",
-      "image": "img/inst-trombone.webp?v=5",
+      "image": "img/inst-trombone.webp?v=10",
       "cadrage": "58% 50%"
     },
     {
       "titre": "Piano",
-      "image": "img/inst-claviers.webp?v=5",
+      "image": "img/inst-claviers.webp?v=10",
       "cadrage": "38% 50%"
     },
     {
       "titre": "Guitare folk",
-      "image": "img/inst-acoustique.webp?v=5",
+      "image": "img/inst-acoustique.webp?v=10",
       "cadrage": "62% 50%"
     }
   ]

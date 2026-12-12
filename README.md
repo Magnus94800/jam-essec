@@ -35,3 +35,5 @@ déposer l'image dans `img/`, puis ajouter une ligne en haut de la liste `affich
 Hébergé avec GitHub Pages (branche `main`, dossier racine).
 
 `mentions-legales.html` : à compléter avec le nom de la personne qui préside l'association, l'adresse du siège et le numéro RNA.
+
+`taille` (affiches, accueil, equipe) : largeur et hauteur de l'image en pixels, pour que la page ne bouge pas pendant le chargement. Images : 1 100 px de large au plus.

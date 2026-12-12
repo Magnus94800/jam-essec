@@ -35,16 +35,17 @@
     const d = c[img.dataset.content];
     if (!d) return img.remove();
     img.alt = d.alt || "";
+    if (d.taille) [img.width, img.height] = d.taille; // place réservée : rien ne bouge au chargement
     img.src = d.image;
   });
 
   const img = (d) => {
-    const n = el("img", { decoding: "sync", alt: d.alt || "", src: d.image });
+    const n = el("img", { alt: d.alt || "", src: d.image });
     if (d.cadrage) n.style.objectPosition = d.cadrage;
     return n;
   };
   const fill = {
-    affiches: (d) => el("li", {}, zoomable(el("img", { src: d.image, alt: `Affiche : ${d.titre}` }))),
+    affiches: (d) => el("li", {}, zoomable(el("img", { width: d.taille?.[0] || 4, height: d.taille?.[1] || 5, src: d.image, alt: `Affiche : ${d.titre}` }))),
     lieux: (d) => el("li", { className: d.couleur ? "couleur" : "" },
       d.logo ? el("img", { src: d.logo, alt: d.titre }) : el("span", { textContent: d.titre })),
     lieuxFond: (d) => img(d),
@@ -109,28 +110,39 @@
     sum();
   }
 
+  /* Liens du menu : glissement doux, seulement au clic */
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    const to = $(a.getAttribute("href"));
+    to.scrollIntoView({ behavior: calm || Math.abs(to.getBoundingClientRect().top) > innerHeight * 3 ? "auto" : "smooth" });
+  }));
+
   /* ---------- Mouvement ----------
-     Les photos sont toujours affichées d'emblée : seul le défilement les fait bouger. */
-  if (typeof gsap === "undefined" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+     Les rubriques se figent en CSS (sticky). Ici on ne déplace que des calques, jamais la mise en page. */
+  if (typeof gsap === "undefined" || calm) return;
   document.documentElement.classList.add("motion");
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
   const clamp = gsap.utils.clamp;
+  const across = (trigger, extra) => ({ trigger, start: "top top", end: "bottom bottom", scrub: 0.25, invalidateOnRefresh: true, ...extra });
 
-  /* Affiches : la section se fige, les affiches défilent devant le titre */
+  /* Affiches : elles défilent de côté devant le titre */
   gsap.matchMedia().add("(min-width: 901px)", () => {
-    const list = $(".posters"), title = $(".run-title");
+    const box = $(".affiches"), list = $(".posters"), title = $(".run-title");
     const far = () => list.scrollWidth - innerWidth;
-    gsap.timeline({
-      defaults: { ease: "none" },
-      scrollTrigger: { trigger: ".run", pin: true, start: "top top", end: () => `+=${far()}`, scrub: 0.4, invalidateOnRefresh: true, refreshPriority: 3 },
-    })
+    const size = () => { box.style.height = `${innerHeight + far()}px`; };
+    size();
+    ScrollTrigger.addEventListener("refreshInit", size);
+    gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: across(box) })
       .to(list, { x: () => -far() }, 0)
       .to(title, { x: () => innerWidth - title.offsetWidth - innerWidth * 0.04 }, 0);
+    return () => { ScrollTrigger.removeEventListener("refreshInit", size); box.style.height = ""; };
   });
 
   /* Musiciens : le manège marque un temps d'arrêt sur chacun, et le fond change avec lui.
      Le rouge et le jaune ne se suivent jamais. */
-  const band = $(".band"), stage = $(".stage"), ring = $(".slices"), people = $$("li", ring), name = $(".stage-name");
+  const band = $(".band"), ring = $(".slices"), people = $$("li", ring), name = $(".stage-name");
   if (people.length) {
     const looks = [["black", "white"], ["red", "white"], ["white", "black"], ["yellow", "black"]];
     const step = 360 / people.length;
@@ -140,20 +152,23 @@
       if (n === now) return;
       now = n;
       const [bg, fg] = looks[n % looks.length];
-      stage.style.setProperty("--bg", `var(--${bg})`);
-      stage.style.setProperty("--fg", `var(--${fg})`);
+      band.style.setProperty("--bg", `var(--${bg})`);
+      band.style.setProperty("--fg", `var(--${fg})`);
       band.dataset.ink = fg;
       people.forEach((p, i) => p.classList.toggle("on", i === n));
       name.textContent = c.instruments[n].titre;
-      gsap.fromTo(name, { yPercent: 45, scaleY: 0.4 }, { yPercent: 0, scaleY: 1, duration: 0.35, ease: "back.out(2)", transformOrigin: "50% 100%", overwrite: true });
     };
     show(0);
+    const depth = () => -parseFloat(getComputedStyle(people[0]).width) * (innerWidth <= innerHeight ? 1.5 : 2.05);
+    gsap.set(ring, { z: depth, rotationX: -4, rotationY: 0 });
+    const turnTo = gsap.quickTo(ring, "rotationY", { duration: 0.3, ease: "power2.out" });
     ScrollTrigger.create({
-      trigger: stage, pin: true, start: "top top", end: () => `+=${innerHeight * 0.42 * people.length}`, refreshPriority: 2,
+      trigger: band, start: "top top", end: "bottom bottom",
+      onRefresh: () => gsap.set(ring, { z: depth() }),
       onUpdate: (s) => {
-        const t = s.progress * (people.length - 1), i = Math.floor(t), f = t - i;
-        const k = clamp(0, 1, (f - 0.2) / 0.6), turn = i + k * k * (3 - 2 * k);
-        gsap.to(ring, { "--a": -turn * step, duration: 0.35, ease: "power2.out", overwrite: true });
+        const t = s.progress * (people.length - 1), i = Math.floor(t);
+        const k = clamp(0, 1, (t - i - 0.2) / 0.6), turn = i + k * k * (3 - 2 * k);
+        turnTo(-turn * step);
         show(Math.round(turn));
       },
     });
@@ -162,10 +177,7 @@
   /* Événements : les tirages photo arrivent et se posent de travers sur le titre */
   const rooms = $$(".room");
   if (rooms.length) {
-    const tl = gsap.timeline({
-      defaults: { ease: "power2.out" },
-      scrollTrigger: { trigger: ".scenes", pin: true, start: "top top", end: () => `+=${innerHeight * 0.6 * rooms.length}`, scrub: 0.4, invalidateOnRefresh: true, refreshPriority: 1 },
-    });
+    const tl = gsap.timeline({ defaults: { ease: "power2.out" }, scrollTrigger: across(".adapt") });
     const lean = [-6, 5, 4, -5];
     rooms.forEach((r, i) => tl.fromTo(r,
       { y: () => innerHeight * 1.1, x: () => innerWidth * (i % 2 ? 0.2 : -0.2), rotation: i % 2 ? 32 : -32 },
@@ -174,42 +186,37 @@
   }
 
   /* Équipe : elle monte sur scène */
-  gsap.fromTo(".about-cut", { yPercent: 22, scale: 0.86 }, { yPercent: 0, scale: 1, transformOrigin: "50% 100%", ease: "none", scrollTrigger: { trigger: ".about", start: "top 75%", end: "bottom bottom", scrub: 0.3 } });
+  gsap.fromTo(".about-cut", { yPercent: 18 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".about", start: "top 75%", end: "bottom bottom", scrub: 0.25 } });
 
   /* Galerie : le titre traverse l'écran, les bandes glissent en sens inverse */
-  gsap.fromTo(".photos .title", { x: () => innerWidth * 0.55 }, { x: () => -innerWidth * 0.12, ease: "none", scrollTrigger: { trigger: ".photos", start: "top bottom", end: "center center", scrub: 0.3, invalidateOnRefresh: true } });
+  gsap.fromTo(".photos .title", { x: () => innerWidth * 0.55 }, { x: () => -innerWidth * 0.12, ease: "none", scrollTrigger: { trigger: ".photos", start: "top bottom", end: "center center", scrub: 0.25, invalidateOnRefresh: true } });
   $$(".reel").forEach((r, i) => {
     const far = () => -(r.scrollWidth - innerWidth * 1.08) * 0.8;
     gsap.fromTo(r, { x: () => (i % 2 ? far() : 0) }, { x: () => (i % 2 ? 0 : far()), ease: "none",
-      scrollTrigger: { trigger: "#reels", start: "top bottom", end: "bottom top", scrub: 0.4, invalidateOnRefresh: true } });
+      scrollTrigger: { trigger: "#reels", start: "top bottom", end: "bottom top", scrub: 0.25, invalidateOnRefresh: true } });
   });
 
   /* Références : les logos s'allument un par un */
   $$(".logos li").forEach((n, i) => n.style.setProperty("--i", i));
   ScrollTrigger.create({ trigger: ".logos", start: "top 80%", once: true, onEnter: () => $(".logos").classList.add("neon") });
-  gsap.fromTo(".clients-bg", { yPercent: -8 }, { yPercent: 8, ease: "none", scrollTrigger: { trigger: ".clients", start: "top bottom", end: "bottom top", scrub: true } });
-  gsap.fromTo(".contact-photo img", { scale: 1.3 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".contact", start: "top bottom", end: "bottom bottom", scrub: true } });
 
-  /* Vitesse de défilement : les affiches penchent. Le menu suit la direction. */
-  const tilt = gsap.quickTo(".posters li", "rotation", { duration: 0.5, ease: "power3" });
+  /* Menu : caché en descendant, visible en remontant, dans la couleur de la rubrique */
   const nav = $(".nav"), inks = $$("[data-ink]");
+  let marks = [], from = scrollY;
   const ink = () => {
-    const at = inks.find((n) => { const b = n.getBoundingClientRect(); return b.top <= 50 && b.bottom > 50; });
-    if (at) nav.style.setProperty("--ink", `var(--${at.dataset.ink})`);
+    const at = marks.findLast((m) => m.top <= scrollY + 50);
+    if (at) nav.style.setProperty("--ink", `var(--${at.n.dataset.ink})`);
   };
-  let rest;
-  ScrollTrigger.create({ start: 0, end: "max", onUpdate: (s) => {
-    const v = s.getVelocity();
-    nav.classList.toggle("away", s.direction > 0 && scrollY > innerHeight * 0.3);
-    ink();
-    tilt(clamp(-5, 5, v / -500));
-    clearTimeout(rest);
-    rest = setTimeout(() => { tilt(0); ink(); }, 120);
-  } });
-  ink();
-
-  // les images arrivent après coup : on recale les repères de défilement
-  const ro = new ResizeObserver(() => { clearTimeout(ro.t); ro.t = setTimeout(() => ScrollTrigger.refresh(), 200); });
-  $$("main > section:not(.affiches, .band, .adapt), .posters").forEach((s) => ro.observe(s));
+  const measure = () => { marks = inks.map((n) => ({ n, top: n.getBoundingClientRect().top + scrollY })); ink(); };
+  ScrollTrigger.addEventListener("refresh", measure);
+  addEventListener("scroll", () => {
+    const d = scrollY - from;
+    if (Math.abs(d) < 12) return; // petits tremblements ignorés
+    from = scrollY;
+    const away = d > 0 && scrollY > innerHeight * 0.3;
+    nav.classList.toggle("away", away);
+    if (!away) ink();
+  }, { passive: true });
+  measure();
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 })();
