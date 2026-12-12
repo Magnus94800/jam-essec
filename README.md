@@ -33,3 +33,5 @@ déposer l'image dans `img/`, puis ajouter une ligne en haut de la liste `affich
 ## Mise en ligne
 
 Hébergé avec GitHub Pages (branche `main`, dossier racine).
+
+`mentions-legales.html` : à compléter avec le nom de la personne qui préside l'association, l'adresse du siège et le numéro RNA.

@@ -20,17 +20,6 @@
   }
   $(".shard").innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${rays.join(" ")}" style="fill:var(--yellow)"/></svg>`;
 
-  // Bandeau : deux moitiés identiques pour boucler sans couture
-  for (let i = 0; i < 16; i++) $(".ticker-in").append(el("span", { textContent: "JAM ESSEC" }), el("i"));
-
-  // Étoiles de l'accueil : position, taille et rythme de clignotement
-  for (let i = 0; i < 16; i++) {
-    const s = el("i");
-    const side = i % 2 ? 78 + rnd() * 20 : 2 + rnd() * 20;
-    s.style.cssText = `left:${side.toFixed(1)}%;top:${(8 + ((i * 11.5) % 84)).toFixed(1)}%;--s:${(0.5 + rnd()).toFixed(2)};animation-delay:${(-rnd() * 3).toFixed(2)}s;animation-duration:${(1.6 + rnd() * 1.6).toFixed(2)}s`;
-    $(".stars").append(s);
-  }
-
   /* ---------- Contenu ---------- */
   let c;
   try {
@@ -59,7 +48,7 @@
     lieux: (d) => el("li", { className: d.couleur ? "couleur" : "" },
       d.logo ? el("img", { src: d.logo, alt: d.titre }) : el("span", { textContent: d.titre })),
     lieuxFond: (d) => img(d),
-    ambiances: (d) => el("figure", { className: "room" }, img(d), el("figcaption", { textContent: d.titre })),
+    ambiances: (d) => el("figure", { className: "room" }, zoomable(img(d)), el("figcaption", { textContent: d.titre })),
     instruments: (d) => el("li", { className: "duo nb" }, img(d), el("span", { textContent: d.titre })),
   };
   function zoomable(node, cls = "") {
@@ -127,20 +116,6 @@
   gsap.registerPlugin(ScrollTrigger);
   const clamp = gsap.utils.clamp;
 
-  /* Accueil : les lettres bougent comme un égaliseur, le groupe avance quand on descend */
-  gsap.from(".hero-cut", { y: 160, duration: 0.6, ease: "back.out(1.3)" });
-  const beat = gsap.timeline({ paused: true });
-  $$(".logo span").forEach((s, i) => beat.to(s, { scaleY: [0.86, 0.93, 0.82][i], duration: [0.42, 0.56, 0.48][i], ease: "sine.inOut", yoyo: true, repeat: -1 }, 1.2 + i * 0.12));
-  ScrollTrigger.create({ trigger: ".hero", start: "top bottom", end: "bottom top", onToggle: (s) => { beat.paused(!s.isActive); $(".hero").classList.toggle("off", !s.isActive); } });
-  gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } })
-    .to(".hero-cut", { scale: 1.22 }, 0)
-    .to(".logo", { yPercent: 38 }, 0);
-  if (matchMedia("(hover: hover)").matches) {
-    const shift = gsap.quickTo(".hero-cut", "x", { duration: 0.6, ease: "power3" });
-    const back = gsap.quickTo(".logo", "x", { duration: 0.8, ease: "power3" });
-    $(".hero").addEventListener("pointermove", (e) => { const k = e.clientX / innerWidth - 0.5; shift(k * 34); back(k * -16); });
-  }
-
   /* Affiches : la section se fige, les affiches défilent devant le titre */
   gsap.matchMedia().add("(min-width: 901px)", () => {
     const list = $(".posters"), title = $(".run-title");
@@ -184,27 +159,18 @@
     });
   }
 
-  /* Événements : un projecteur balaie le noir, puis s'ouvre sur toute la scène */
+  /* Événements : les tirages photo arrivent et se posent de travers sur le titre */
   const rooms = $$(".room");
   if (rooms.length) {
     const tl = gsap.timeline({
-      defaults: { ease: "none" },
-      scrollTrigger: { trigger: ".scenes", pin: true, start: "top top", end: () => `+=${innerHeight * 1.05 * rooms.length}`, scrub: 0.4, refreshPriority: 1 },
+      defaults: { ease: "power2.out" },
+      scrollTrigger: { trigger: ".scenes", pin: true, start: "top top", end: () => `+=${innerHeight * 0.6 * rooms.length}`, scrub: 0.4, invalidateOnRefresh: true, refreshPriority: 1 },
     });
-    // écran en hauteur : chaque nom prend toute la largeur
-    document.fonts?.ready.then(() => rooms.forEach((r) => {
-      const f = $("figcaption", r), size = parseFloat(getComputedStyle(f).fontSize);
-      r.style.setProperty("--fit", Math.min(52, (size / f.offsetWidth) * 89).toFixed(1));
-    }));
-    const path = [["12% 28%", "72% 42%"], ["88% 70%", "30% 45%"], ["10% 75%", "55% 40%"], ["90% 25%", "45% 55%"]];
-    rooms.forEach((r, i) => {
-      const [a, b] = path[i % path.length], t = i * 1.5 + 0.15;
-      tl.fromTo(r, { clipPath: `circle(0% at ${a})` }, { clipPath: `circle(17% at ${b})`, duration: 0.5 }, t)
-        .to(r, { clipPath: "circle(75% at 50% 50%)", duration: 0.45, ease: "power2.in" }, t + 0.5)
-        .fromTo($("img", r), { scale: 1.3 }, { scale: 1, duration: 1.2 }, t)
-        .fromTo($("figcaption", r), { x: () => innerWidth * (i % 2 ? -1 : 1) }, { x: 0, duration: 0.45, ease: "power2.out" }, t + 0.6);
-    });
-    tl.to({}, { duration: 0.35 });
+    const lean = [-6, 5, 4, -5];
+    rooms.forEach((r, i) => tl.fromTo(r,
+      { y: () => innerHeight * 1.1, x: () => innerWidth * (i % 2 ? 0.2 : -0.2), rotation: i % 2 ? 32 : -32 },
+      { y: 0, x: 0, rotation: lean[i % lean.length], duration: 1 }, 0.25 + i * 0.75));
+    tl.to({}, { duration: 0.5 });
   }
 
   /* Équipe : elle monte sur scène */
@@ -224,8 +190,7 @@
   gsap.fromTo(".clients-bg", { yPercent: -8 }, { yPercent: 8, ease: "none", scrollTrigger: { trigger: ".clients", start: "top bottom", end: "bottom top", scrub: true } });
   gsap.fromTo(".contact-photo img", { scale: 1.3 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".contact", start: "top bottom", end: "bottom bottom", scrub: true } });
 
-  /* Vitesse de défilement : le bandeau accélère, les affiches penchent. Le menu suit la direction. */
-  const run = gsap.to(".ticker-in", { xPercent: -50, duration: 24, ease: "none", repeat: -1 });
+  /* Vitesse de défilement : les affiches penchent. Le menu suit la direction. */
   const tilt = gsap.quickTo(".posters li", "rotation", { duration: 0.5, ease: "power3" });
   const nav = $(".nav"), inks = $$("[data-ink]");
   const ink = () => {
@@ -237,10 +202,9 @@
     const v = s.getVelocity();
     nav.classList.toggle("away", s.direction > 0 && scrollY > innerHeight * 0.3);
     ink();
-    gsap.to(run, { timeScale: clamp(-7, 7, (v < 0 ? -1 : 1) + v / 350), duration: 0.2, overwrite: true });
     tilt(clamp(-5, 5, v / -500));
     clearTimeout(rest);
-    rest = setTimeout(() => { tilt(0); ink(); gsap.to(run, { timeScale: v < 0 ? -1 : 1, duration: 0.8, overwrite: true }); }, 120);
+    rest = setTimeout(() => { tilt(0); ink(); }, 120);
   } });
   ink();
 
