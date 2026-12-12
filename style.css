@@ -163,16 +163,18 @@ html:not(.motion) .stage-name { display: none; }
 .motion .adapt { padding: 0; background: var(--red); }
 .motion .scenes > .title { position: absolute; inset: 0; display: grid; align-content: center; padding: 0 var(--pad); font-size: min(13.1vw, calc(var(--s) * .3)); }
 .motion .rooms { display: block; margin: 0; }
-.motion .scenes { --pw: min(28vw, calc(var(--s) * .52)); }
+.motion .scenes { --pw: min(32vw, calc(var(--s) * .585)); }
 .motion .room { position: absolute; left: var(--x); top: var(--y); width: var(--pw); padding: calc(var(--pw) * .022); box-shadow: 0 1.2rem 3rem rgb(0 0 0 / .35); will-change: transform; }
 .motion .room figcaption { font-size: calc(var(--pw) * .13); }
 /* en quinconce : deux en haut, deux en bas, tous entiers à l'écran */
-.motion .room:nth-child(1) { --x: 16%; --y: 27%; } .motion .room:nth-child(2) { --x: 39%; --y: 73%; }
-.motion .room:nth-child(3) { --x: 61%; --y: 27%; } .motion .room:nth-child(4) { --x: 84%; --y: 73%; }
+.motion .room:nth-child(1) { --x: 17%; --y: 27.5%; } .motion .room:nth-child(2) { --x: 39%; --y: 72.5%; }
+.motion .room:nth-child(3) { --x: 61%; --y: 27.5%; } .motion .room:nth-child(4) { --x: 83%; --y: 72.5%; }
 @media (max-aspect-ratio: 1/1) {
-  .motion .scenes { --pw: min(60vw, calc(var(--s) * .285)); }
-  .motion .room:nth-child(odd) { --x: 35%; } .motion .room:nth-child(even) { --x: 65%; }
-  .motion .room:nth-child(1) { --y: 14.5%; } .motion .room:nth-child(2) { --y: 38.2%; } .motion .room:nth-child(3) { --y: 61.8%; } .motion .room:nth-child(4) { --y: 85.5%; }
+  .motion .scenes { --pw: min(62vw, calc(var(--s) * .325)); }
+  .motion .room:nth-child(odd) { --x: 34%; } .motion .room:nth-child(even) { --x: 66%; }
+  /* chaque photo passe sous la précédente : les noms restent lisibles */
+  .motion .room:nth-child(1) { z-index: 4; } .motion .room:nth-child(2) { z-index: 3; } .motion .room:nth-child(3) { z-index: 2; }
+  .motion .room:nth-child(1) { --y: 15%; } .motion .room:nth-child(2) { --y: 38.3%; } .motion .room:nth-child(3) { --y: 61.7%; } .motion .room:nth-child(4) { --y: 85%; }
   .motion .scenes > .title { font-size: min(18vw, calc(var(--s) * .2)); }
   .motion .stage { --w: min(64vw, 41svh); --r: calc(var(--w) * 1.5); perspective: 900px; }
   .motion .stage .title { top: 6svh; padding: 0 var(--pad); font-size: min(18vw, 10.5svh); white-space: normal; }
