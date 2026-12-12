@@ -283,34 +283,36 @@
   ],
   "live": [
     {
-      "video": "video/sax.mp4",
-      "image": "video/sax.webp",
-      "alt": "saxophone"
+      "video": "video/gala.mp4",
+      "image": "video/gala.webp",
+      "alt": "batterie au gala"
     },
     {
-      "video": "video/guitare.mp4",
-      "image": "video/guitare.webp",
-      "alt": "guitare"
+      "video": "video/bar.mp4",
+      "image": "video/bar.webp",
+      "alt": "saxophone et trombone dans un bar"
     },
     {
-      "video": "video/chant.mp4",
-      "image": "video/chant.webp",
-      "alt": "chant"
+      "video": "video/groupe.mp4",
+      "image": "video/groupe.webp",
+      "alt": "le groupe sur scène",
+      "large": true
     },
     {
-      "video": "video/basse.mp4",
-      "image": "video/basse.webp",
-      "alt": "basse"
+      "video": "video/ey.mp4",
+      "image": "video/ey.webp",
+      "alt": "deux chanteuses, guitare et basse",
+      "large": true
     },
     {
-      "video": "video/scene.mp4",
-      "image": "video/scene.webp",
-      "alt": "basse sur scène"
+      "video": "video/fete.mp4",
+      "image": "video/fete.webp",
+      "alt": "concert devant la foule"
     },
     {
-      "video": "video/voix.mp4",
-      "image": "video/voix.webp",
-      "alt": "voix"
+      "video": "video/louvre.mp4",
+      "image": "video/louvre.webp",
+      "alt": "guitare et chant"
     }
   ]
 }

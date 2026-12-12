@@ -17,7 +17,7 @@ puis ouvrir http://localhost:8000
 Photos, affiches et listes de concerts sont dans `content.json`. Pour ajouter une affiche :
 déposer l'image dans `img/`, puis ajouter une ligne en haut de la liste `affiches`.
 
-- `live` : vidéos de concert verticales (MP4 H.264 576×1024, 7 à 15 s, 2 Mo au plus) avec leur image d'attente
+- `live` : vidéos de concert (MP4 H.264, 10 à 15 s, 3 Mo au plus ; 576×1024, ou 960×540 avec `"large": true`, les larges allant par deux) avec leur image d'attente. `video/niveaux.json` contient les niveaux sonores qui animent l'égaliseur ; une vidéo absente de ce fichier fonctionne sans l'animation
 - `accueil` : images détourées (WebP transparent, contour blanc inclus)
 - `affiches` : `image` et `titre` (le titre n'est pas affiché, il sert aux lecteurs d'écran)
 - `lieux` : les logos, passés en blanc automatiquement (`couleur: true` garde les couleurs) ; sans `logo`, le nom s'affiche
