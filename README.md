@@ -17,7 +17,8 @@ puis ouvrir http://localhost:8000
 Photos, affiches et listes de concerts sont dans `content.json`. Pour ajouter une affiche :
 déposer l'image dans `img/`, puis ajouter une ligne en haut de la liste `affiches`.
 
-- `accueil`, `equipe` : images détourées (WebP transparent, contour blanc inclus)
+- `live` : vidéos de concert verticales (MP4 H.264 576×1024, 10 à 15 s, 3 Mo au plus) avec leur image d'attente
+- `accueil` : images détourées (WebP transparent, contour blanc inclus)
 - `affiches` : `image` et `titre` (le titre n'est pas affiché, il sert aux lecteurs d'écran)
 - `lieux` : les logos, passés en blanc automatiquement (`couleur: true` garde les couleurs) ; sans `logo`, le nom s'affiche
 - `lieuxFond` : les deux photos en fond des logos
@@ -36,4 +37,4 @@ Hébergé avec GitHub Pages (branche `main`, dossier racine).
 
 `mentions-legales.html` : à compléter avec le nom de la personne qui préside l'association, l'adresse du siège et le numéro RNA.
 
-`taille` (affiches, accueil, equipe) : largeur et hauteur de l'image en pixels, pour que la page ne bouge pas pendant le chargement. Images : 1 100 px de large au plus.
+`taille` (affiches, accueil) : largeur et hauteur de l'image en pixels, pour que la page ne bouge pas pendant le chargement. Images : 1 100 px de large au plus.

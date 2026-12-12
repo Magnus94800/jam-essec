@@ -7,14 +7,6 @@
       852
     ]
   },
-  "equipe": {
-    "image": "img/cut-team.webp?v=10",
-    "alt": "Toute l'équipe de JAM avec ses instruments",
-    "taille": [
-      1400,
-      1110
-    ]
-  },
   "contact": {
     "image": "img/loop-trio.webp?v=10",
     "alt": "Trois musiciens de JAM guitares levées sur la scène du Loop"
@@ -287,6 +279,28 @@
       "titre": "Guitare folk",
       "image": "img/inst-acoustique.webp?v=10",
       "cadrage": "62% 50%"
+    }
+  ],
+  "live": [
+    {
+      "titre": "Gala de l'ESSEC",
+      "video": "video/live-gala.mp4",
+      "image": "video/live-gala.webp"
+    },
+    {
+      "titre": "Paname Brewing",
+      "video": "video/live-bar.mp4",
+      "image": "video/live-bar.webp"
+    },
+    {
+      "titre": "Fête de la musique",
+      "video": "video/live-fete.mp4",
+      "image": "video/live-fete.webp"
+    },
+    {
+      "titre": "Gala de l'École du Louvre",
+      "video": "video/live-louvre.mp4",
+      "image": "video/live-louvre.webp"
     }
   ]
 }

@@ -50,8 +50,37 @@
       d.logo ? el("img", { src: d.logo, alt: d.titre }) : el("span", { textContent: d.titre })),
     lieuxFond: (d) => img(d),
     ambiances: (d) => el("figure", { className: "room" }, zoomable(img(d)), el("figcaption", { textContent: d.titre })),
+    live: strip,
     instruments: (d) => el("li", { className: "duo nb" }, img(d), el("span", { textContent: d.titre })),
   };
+  /* Vidéo de concert : muette par défaut, le clic ouvre ou coupe le son */
+  function strip(d) {
+    const v = el("video", { muted: true, loop: true, playsInline: true, preload: "none", poster: d.image });
+    v.setAttribute("muted", ""); // Safari lit l'attribut pour autoriser la lecture automatique
+    v.dataset.src = d.video;
+    const label = el("span", { textContent: "Écouter" });
+    const b = el("button", { type: "button" }, v, el("span", { className: "strip-text" }, d.titre,
+      el("span", { className: "strip-sound" }, el("span", { className: "eq" }, el("i"), el("i"), el("i")), label)));
+    b.setAttribute("aria-label", `Écouter JAM : ${d.titre}`);
+    b.setAttribute("aria-pressed", "false");
+    const li = el("li", { className: "strip" }, b);
+    li.sound = (on) => {
+      v.muted = !on;
+      li.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on);
+      label.textContent = on ? "Couper le son" : "Écouter";
+    };
+    b.addEventListener("click", () => {
+      const on = v.muted || v.paused;
+      $$(".strip").forEach((s) => s !== li && s.sound(false));
+      li.sound(on);
+      if (!on) return;
+      if (!v.src) v.src = v.dataset.src;
+      v.currentTime = 0; // on écoute depuis le début
+      v.play().catch(() => li.sound(false));
+    });
+    return li;
+  }
   function zoomable(node, cls = "") {
     const b = el("button", { type: "button", className: cls }, node);
     b.addEventListener("click", () => {
@@ -109,6 +138,17 @@
     form.addEventListener("submit", (e) => e.preventDefault());
     sum();
   }
+
+  /* Vidéos : chargées et lues seulement quand on les voit, arrêtées dès qu'on s'éloigne */
+  const auto = !matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData;
+  const watch = new IntersectionObserver((list) => list.forEach(({ target, isIntersecting }) => {
+    const v = $("video", target);
+    if (!isIntersecting) { v.pause(); target.sound(false); return; }
+    if (!auto) return;
+    if (!v.src) v.src = v.dataset.src;
+    v.play().catch(() => {}); // lecture refusée (économie d'énergie) : l'image reste, le clic marche
+  }), { threshold: 0.25 });
+  $$(".strip").forEach((s) => watch.observe(s));
 
   /* Liens du menu : glissement doux, seulement au clic */
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -187,8 +227,10 @@
     tl.to({}, { duration: 0.5 });
   }
 
-  /* Équipe : elle monte sur scène */
-  gsap.fromTo(".about-cut", { yPercent: 18 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".about", start: "top 75%", end: "bottom bottom", scrub: 0.25 } });
+  /* En live : les bandes montent l'une après l'autre (écrans larges seulement) */
+  gsap.matchMedia().add("(min-aspect-ratio: 1/1)", () => {
+    gsap.fromTo(".strip", { yPercent: (i) => 20 + i * 22 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".live", start: "top 90%", end: () => `top ${bar() + 40}px`, scrub: 0.25, invalidateOnRefresh: true } });
+  });
 
   /* Galerie : le titre traverse l'écran, les bandes glissent en sens inverse */
   gsap.fromTo(".photos .title", { x: () => innerWidth * 0.5 }, { x: 0, ease: "none", scrollTrigger: { trigger: ".photos", start: "top 85%", end: "top 30%", scrub: 0.25, invalidateOnRefresh: true } });
