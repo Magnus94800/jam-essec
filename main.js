@@ -12,19 +12,6 @@
   let seed = 11; // aléatoire fixe : mêmes découpes à chaque visite
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-  $$(".jag").forEach((s) => {
-    const pts = [];
-    let x = 0, up = true;
-    while (x < 100) {
-      const h = up ? rnd() * 0.35 : 0.55 + rnd() * 0.45;
-      pts.push(`${x.toFixed(1)}% calc(var(--tooth) * ${h.toFixed(2)})`);
-      x += 3 + rnd() * 7;
-      up = !up;
-    }
-    pts.push("100% calc(var(--tooth) * .5)", "100% 100%", "0 100%");
-    s.style.clipPath = `polygon(${pts.join(",")})`;
-  });
-
   const rays = [];
   for (let i = 0; i < 24; i++) {
     const a = ((i + rnd() * 0.5) / 24) * Math.PI * 2;
@@ -51,71 +38,44 @@
     img.src = d.image;
   });
 
-  const photo = (d, cls = "") => el("img", { className: `photo ${cls}`, loading: "lazy", alt: d.alt || "", src: d.image });
-  const fill = {
-    affiches: (d) => {
-      const li = el("li", { className: "drape" },
-        el("button", { type: "button" },
-          el("span", { className: "hang" },
-            el("span", { className: "cloth" }, el("img", { src: d.image, alt: `Affiche : ${d.titre}` }))),
-          el("span", { className: "legend" }, el("b", { textContent: d.titre }), el("span", { textContent: d.date }))));
-      return li;
-    },
-    lieux: (d) => {
-      const plate = el("div", { className: `plate ${d.fond === "noir" ? "noir" : ""}` },
-        d.logo ? el("img", { src: d.logo, alt: d.titre }) : el("span", { className: "places-name", textContent: d.titre }));
-      if (d.detail) plate.append(el("span", { textContent: d.detail }));
-      const li = el("li", { className: `place ${d.image ? ["large", "haut"].includes(d.format) ? d.format : "" : "logo-only"}` });
-      if (d.image) li.append(el("img", { src: d.image, alt: "", loading: "lazy" }));
-      li.append(plate);
-      return li;
-    },
-    scene: (d) => {
-      const b = el("button", { type: "button", textContent: d.titre });
-      b._d = d;
-      return el("li", {}, b);
-    },
-    photos: (d) => photo(d, ["large", "grand"].includes(d.format) ? d.format : ""),
+  const img = (d) => {
+    const n = el("img", { loading: "lazy", alt: d.alt || "", src: d.image });
+    if (d.cadrage) n.style.objectPosition = d.cadrage;
+    return n;
   };
+  const fill = {
+    affiches: (d) => el("li", {}, zoomable(el("img", { src: d.image, alt: `Affiche : ${d.titre}` }))),
+    lieux: (d) => el("li", { className: d.couleur ? "couleur" : "" },
+      d.logo ? el("img", { src: d.logo, alt: d.titre }) : el("span", { textContent: d.titre })),
+    lieuxFond: (d) => img(d),
+    // Le titre est repris à la même place sur chaque photo : il semble rester fixe pendant que les photos se recouvrent.
+    ambiances: (d, i) => {
+      const t = el(i ? "p" : "h2", { className: "title", textContent: "On s'adapte à tout" });
+      if (i) t.setAttribute("aria-hidden", "true");
+      return el("div", { className: "room" }, img(d), t, el("h3", { textContent: d.titre }));
+    },
+    instruments: (d, i) => el("li", { className: `duo ${["jaune", "rouge", "nb"][i % 3]}` }, img(d), el("span", { textContent: d.titre })),
+  };
+  function zoomable(node, cls = "") {
+    const b = el("button", { type: "button", className: cls }, node);
+    b.addEventListener("click", () => {
+      const src = $("img", b);
+      Object.assign($("img", zoom), { src: src.src, alt: src.alt });
+      zoom.showModal();
+    });
+    return b;
+  }
+  const zoom = $(".zoom");
+  $(".zoom-close").addEventListener("click", () => zoom.close());
+  zoom.addEventListener("click", (e) => e.target === zoom && zoom.close());
+
   $$("[data-list]").forEach((box) => box.append(...(c[box.dataset.list] || []).map(fill[box.dataset.list])));
 
-  $$("[data-text]").forEach((n) => (n.textContent = c[n.dataset.text] || ""));
-
-  /* ---------- On s'adapte : curseur d'ambiance ---------- */
-  const moods = c.ambiances || [];
-  const fader = $("#fader");
-  if (moods.length) {
-    fader.max = (moods.length - 1) * 100;
-    const pics = moods.map((m) => el("img", { src: m.image, alt: m.alt || "", loading: "lazy" }));
-    $("#adapt-photos").append(...pics);
-    const marks = moods.map((m, i) => {
-      const b = el("button", { type: "button", textContent: m.titre });
-      b.addEventListener("click", () => { fader.value = i * 100; mood(); });
-      return b;
-    });
-    $("#fader-marks").append(...marks);
-    const mood = () => {
-      const i = Math.round(fader.value / 100);
-      $(".fader").style.setProperty("--v", fader.value / fader.max);
-      if (mood.i === i) return;
-      mood.i = i;
-      // les photos s'empilent de gauche à droite, comme des volets
-      pics.forEach((p, n) => { p.classList.toggle("on", n <= i); p.setAttribute("aria-hidden", n !== i); });
-      marks.forEach((b, n) => b.setAttribute("aria-pressed", n === i));
-      fader.setAttribute("aria-valuetext", moods[i].titre);
-      $(".adapt-copy h3").textContent = moods[i].accroche;
-      $(".adapt-copy p").textContent = moods[i].texte;
-    };
-    fader.addEventListener("input", mood);
-    fader.addEventListener("change", () => { fader.value = Math.round(fader.value / 100) * 100; mood(); });
-    // au clavier, une flèche = une ambiance
-    fader.addEventListener("keydown", (e) => {
-      const d = { ArrowRight: 100, ArrowUp: 100, ArrowLeft: -100, ArrowDown: -100 }[e.key];
-      if (d) { e.preventDefault(); fader.value = +fader.value + d; mood(); }
-    });
-    fader.value = Math.min(1, moods.length - 1) * 100;
-    mood();
-  }
+  /* Galerie : trois bandes qui glissent en sens inverse */
+  const all = c.photos || [], per = Math.ceil(all.length / 3);
+  for (let i = 0; i < all.length; i += per)
+    $("#reels").append(el("div", { className: "reel" },
+      ...all.slice(i, i + per).map((d) => zoomable(img(d), `duo ${d.filtre || ""} ${d.format || "large"}`))));
 
   /* ---------- Tarifs ---------- */
   const T = c.tarifs;
@@ -142,65 +102,39 @@
     sum();
   }
 
-  /* ---------- Sur scène ---------- */
-  const tv = $("#tv-img");
-  const buttons = $$(".stage-list button");
-  const show = (b) => {
-    buttons.forEach((o) => o.setAttribute("aria-pressed", o === b));
-    tv.src = b._d.image;
-    tv.alt = b._d.alt || "";
-  };
-  buttons.forEach((b) => {
-    b.addEventListener("click", () => show(b));
-    b.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && show(b));
-  });
-  if (buttons[0]) show(buttons[0]);
-
-  /* ---------- Affiches ---------- */
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const motion = typeof gsap !== "undefined" && !calm;
-  const drapes = $$(".drape");
-  const zoom = $(".zoom");
-  const open = (d) => drapes.forEach((o) => o.classList.toggle("on", o === d));
-  const sway = (d) => motion && gsap.fromTo($("button", d), { rotation: 0 }, { keyframes: { rotation: [0, -2.2, 1.5, -0.8, 0.3, 0] }, duration: 1.3, ease: "sine.inOut", overwrite: true });
-
-  drapes.forEach((d) => {
-    d.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { open(d); sway(d); } });
-    d.addEventListener("focusin", () => open(d));
-    $("button", d).addEventListener("click", () => {
-      const src = $("img", d);
-      Object.assign($("img", zoom), { src: src.src, alt: src.alt });
-      zoom.showModal();
-    });
-  });
-  $(".zoom-close").addEventListener("click", () => zoom.close());
-  zoom.addEventListener("click", (e) => e.target === zoom && zoom.close());
-
-  // une affiche reste toujours ouverte, la plus récente au départ
-  if (drapes[0]) open(drapes[0]);
-
-  /* Sans souris : la couleur arrive quand l'image passe au centre de l'écran */
+  /* Sans souris : la vraie couleur arrive quand l'image passe au centre de l'écran */
   if (matchMedia("(hover: none)").matches) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("on", e.isIntersecting)), { rootMargin: "-25% 0px -25% 0px", threshold: 0.2 });
-    $$(".photo").forEach((p) => io.observe(p));
-    const row = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("on", e.isIntersecting)), { root: $(".drapes"), threshold: 0.8 });
-    drapes.forEach((d) => row.observe(d));
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("on", e.isIntersecting)), { rootMargin: "-35% 0px -35% 0px", threshold: 0.3 });
+    $$(".slices .duo").forEach((p) => io.observe(p));
   }
 
-  if (!motion) return;
+  /* ---------- Mouvement ---------- */
+  if (typeof gsap === "undefined" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("motion");
   gsap.registerPlugin(ScrollTrigger);
 
-  drapes.forEach((d, i) =>
-    gsap.fromTo(d, { "--p": 0.06 }, {
-      "--p": 1, ease: "none",
-      scrollTrigger: { trigger: ".drapes", start: `top ${92 - i * 5}%`, end: `top ${42 - i * 5}%`, scrub: 0.5 },
-    })
-  );
-
-  gsap.from(".logo", { yPercent: 30, scaleY: 0.3, transformOrigin: "bottom", duration: 0.8, ease: "back.out(1.5)" });
   gsap.from(".hero-cut", { y: 260, duration: 0.9, ease: "back.out(1.2)", delay: 0.15 });
 
+  // Affiches : la section se fige, les affiches défilent devant le titre
+  gsap.matchMedia().add("(min-width: 801px)", () => {
+    const list = $(".posters"), title = $(".run-title");
+    const far = () => list.scrollWidth - innerWidth;
+    const tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: { trigger: ".run", pin: true, start: "top top", end: () => `+=${far()}`, scrub: 0.6, invalidateOnRefresh: true },
+    });
+    tl.to(list, { x: () => -far() }, 0).to(title, { x: () => innerWidth - title.offsetWidth - innerWidth * 0.04 }, 0);
+  });
+
+  $$(".room img").forEach((p) => gsap.fromTo(p, { scale: 1.15 }, { scale: 1, ease: "none", scrollTrigger: { trigger: p.parentNode, start: "top bottom", end: "top top", scrub: true } }));
+
+  $$(".reel").forEach((r, i) => {
+    const far = () => -(r.scrollWidth - innerWidth);
+    gsap.fromTo(r, { x: () => (i % 2 ? far() : 0) }, { x: () => (i % 2 ? 0 : far()), ease: "none",
+      scrollTrigger: { trigger: "#reels", start: "top bottom", end: "bottom top", scrub: 0.8, invalidateOnRefresh: true } });
+  });
+
   // les images arrivent après coup : on recale les repères de défilement
-  const ro = new ResizeObserver(() => { clearTimeout(ro.t); ro.t = setTimeout(() => ScrollTrigger.refresh(), 150); });
-  ro.observe($("main"));
+  addEventListener("load", () => ScrollTrigger.refresh());
+  document.fonts?.ready.then(() => ScrollTrigger.refresh());
 })();

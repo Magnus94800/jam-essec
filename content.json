@@ -14,221 +14,183 @@
   "affiches": [
     {
       "image": "img/affiche-artys.webp",
-      "titre": "Don't Stop the Arty's",
-      "date": "16 novembre 2026"
+      "titre": "Don't Stop the Arty's"
     },
     {
       "image": "img/affiche-integrafoys.webp",
-      "titre": "Intégrafoy's",
-      "date": "12 octobre 2026"
+      "titre": "Intégrafoy's"
+    },
+    {
+      "image": "img/affiche-chanson-francaise.webp",
+      "titre": "Best of chanson française au Foy's"
     },
     {
       "image": "img/affiche-shamrock.webp",
-      "titre": "Soirée JAM x Sham",
-      "date": "11 septembre 2026"
-    },
-    {
-      "image": "img/affiche-open-stage.webp",
-      "titre": "Soirée Open Stage",
-      "date": "11 septembre 2026"
+      "titre": "Soirée JAM x Sham"
     },
     {
       "image": "img/affiche-fete-musique.webp",
-      "titre": "Fête de la musique",
-      "date": "21 juin 2026"
-    }
-  ],
-  "scene": [
-    {
-      "titre": "Voix",
-      "image": "img/voix.webp",
-      "alt": "Deux chanteuses de JAM au micro"
+      "titre": "Fête de la musique"
     },
     {
-      "titre": "Guitare",
-      "image": "img/guitare.webp",
-      "alt": "Guitariste de JAM"
+      "image": "img/affiche-open-stage.webp",
+      "titre": "Soirée Open Stage"
     },
     {
-      "titre": "Basse",
-      "image": "img/basse.webp",
-      "alt": "Bassiste de JAM"
-    },
-    {
-      "titre": "Batterie",
-      "image": "img/batterie.webp",
-      "alt": "Batteur de JAM"
-    },
-    {
-      "titre": "Claviers",
-      "image": "img/claviers.webp",
-      "alt": "Claviériste de JAM"
-    },
-    {
-      "titre": "Saxophone",
-      "image": "img/saxophone.webp",
-      "alt": "Saxophoniste de JAM sur une péniche"
-    },
-    {
-      "titre": "Trombone",
-      "image": "img/trombone.webp",
-      "alt": "Tromboniste de JAM"
+      "image": "img/affiche-rentree.webp",
+      "titre": "Programme de rentrée"
     }
   ],
   "photos": [
     {
-      "image": "img/galerie-cuivres.webp",
-      "alt": "Saxophone et trompette de JAM sous les lumières rouges",
-      "format": "large"
-    },
-    {
       "image": "img/oct-guitare.webp",
       "alt": "Chanteur et guitariste de JAM",
-      "format": "carre"
+      "format": "carre",
+      "filtre": "rouge"
     },
     {
-      "image": "img/oct-batterie.webp",
-      "alt": "Batteur de JAM tout sourire",
-      "format": "carre"
-    },
-    {
-      "image": "img/oct-chant.webp",
-      "alt": "Chanteur de JAM sur scène",
-      "format": "carre"
+      "image": "img/galerie-batterie.webp",
+      "alt": "Batteur de JAM face à la salle du gala",
+      "format": "large",
+      "filtre": "vif"
     },
     {
       "image": "img/oct-piano.webp",
       "alt": "Pianiste de JAM",
-      "format": "carre"
+      "format": "carre",
+      "filtre": "jaune"
     },
     {
       "image": "img/choeurs.webp",
       "alt": "Trois chanteuses de JAM au Loop",
-      "format": "large"
+      "format": "large",
+      "filtre": "rouge"
     },
     {
-      "image": "img/galerie-fresque.webp",
-      "alt": "JAM devant une fresque rouge",
-      "format": "large"
+      "image": "img/galerie-voix.webp",
+      "alt": "Chanteuse de JAM au micro",
+      "format": "large",
+      "filtre": "nb"
     },
     {
-      "image": "img/galerie-duo.webp",
-      "alt": "Duo de chanteuses de JAM dans un bar",
-      "format": "large"
+      "image": "img/galerie-cuivres.webp",
+      "alt": "Saxophone et trompette de JAM sous les lumières rouges",
+      "format": "large",
+      "filtre": "vif"
+    },
+    {
+      "image": "img/oct-batterie.webp",
+      "alt": "Batteur de JAM tout sourire",
+      "format": "carre",
+      "filtre": "jaune"
+    },
+    {
+      "image": "img/galerie-solo.webp",
+      "alt": "Solo de guitare de JAM",
+      "format": "large",
+      "filtre": "vif"
+    },
+    {
+      "image": "img/galerie-comptoir.webp",
+      "alt": "JAM au milieu du public dans un bar",
+      "format": "large",
+      "filtre": "vif"
+    },
+    {
+      "image": "img/galerie-trio.webp",
+      "alt": "Trio de JAM sur scène",
+      "format": "large",
+      "filtre": "rouge"
+    },
+    {
+      "image": "img/galerie-micro.webp",
+      "alt": "Chanteur de JAM au micro",
+      "format": "large",
+      "filtre": "jaune"
     },
     {
       "image": "img/loop-scene.webp",
       "alt": "Chanteur, batteur et bassiste de JAM au Loop",
-      "format": "large"
+      "format": "large",
+      "filtre": "nb"
     },
     {
-      "image": "img/galerie-campus.webp",
-      "alt": "JAM en concert sur le campus de l'ESSEC",
-      "format": "large"
+      "image": "img/galerie-sax.webp",
+      "alt": "Saxophoniste de JAM au gala",
+      "format": "large",
+      "filtre": "vif"
+    },
+    {
+      "image": "img/oct-chant.webp",
+      "alt": "Chanteur de JAM sur scène",
+      "format": "carre",
+      "filtre": "rouge"
+    },
+    {
+      "image": "img/galerie-duo.webp",
+      "alt": "Duo de chanteuses de JAM dans un bar",
+      "format": "large",
+      "filtre": "vif"
     }
   ],
-  "tarifsImage": {
-    "image": "img/cut-guitar.webp",
-    "alt": "Guitariste de JAM en plein solo"
-  },
   "lieux": [
     {
-      "titre": "Nuit de l'ESSEC",
-      "detail": "Nuit de l'ESSEC, plus de 5000 personnes",
-      "logo": "img/logos/essec.svg",
-      "fond": "blanc",
-      "image": "img/lieu-nuit.webp",
-      "format": "haut"
-    },
-    {
-      "titre": "HEC",
-      "detail": "Concert au Loop",
-      "logo": "img/logos/hec.png",
-      "fond": "noir",
-      "image": "img/lieu-hec.webp",
-      "format": "large"
-    },
-    {
-      "titre": "InterContinental",
-      "logo": "img/logos/intercontinental.svg",
-      "fond": "blanc",
-      "format": "carre"
-    },
-    {
-      "titre": "O'Sullivans",
-      "detail": "Bastille",
-      "logo": "img/logos/osullivans.png",
-      "fond": "blanc",
-      "format": "carre"
-    },
-    {
       "titre": "EY",
-      "detail": "Soirée ESSEC",
       "logo": "img/logos/ey.png",
-      "fond": "noir",
-      "image": "img/lieu-ey.webp",
-      "format": "large"
+      "couleur": true
     },
     {
       "titre": "Huawei",
-      "detail": "Cocktail de fin d'année",
-      "logo": "img/logos/huawei.png",
-      "fond": "blanc",
-      "image": "img/lieu-huawei.webp",
-      "format": "carre"
+      "logo": "img/logos/huawei.png"
     },
     {
-      "titre": "Déclic Café",
-      "detail": "Fête de la musique",
-      "fond": "noir",
-      "image": "img/lieu-declic.webp",
-      "format": "carre"
+      "titre": "InterContinental",
+      "logo": "img/logos/intercontinental.svg"
+    },
+    {
+      "titre": "HEC Paris",
+      "logo": "img/logos/hec.png"
     },
     {
       "titre": "Paname Brewing Company",
-      "detail": "Lancement de Nocturne App",
-      "logo": "img/logos/paname.png",
-      "fond": "noir",
-      "image": "img/lieu-paname.webp",
-      "format": "large"
+      "logo": "img/logos/paname.png"
+    },
+    {
+      "titre": "O'Sullivans",
+      "logo": "img/logos/osullivans.png"
+    },
+    {
+      "titre": "Déclic Café"
+    },
+    {
+      "titre": "ESSEC",
+      "logo": "img/logos/essec.svg"
     }
   ],
-  "aussi": "Et aussi le Gala de l'ESSEC, le Gala de l'École du Louvre, le festival Ciné Qua Non, le Tennessee, le Cavern et toutes les soirées du Foy's.",
   "ambiances": [
     {
-      "titre": "Brunch",
-      "image": "img/ambiance-peniche.webp",
-      "alt": "Batteur de JAM lors d'un brunch sur une péniche",
-      "accroche": "Doucement le matin",
-      "texte": "Une péniche, du soleil, de la bossa nova. On joue juste assez fort pour que tout le monde puisse se parler."
-    },
-    {
-      "titre": "Cocktail",
-      "image": "img/ambiance-cocktail.webp",
-      "alt": "Chanteuse et guitariste de JAM lors d'une soirée chez EY",
-      "accroche": "Chemise repassée",
-      "texte": "Standards de jazz et de soul en petit comité, pour les soirées d'entreprise et les réceptions."
-    },
-    {
       "titre": "Gala",
-      "image": "img/ambiance-gala.webp",
-      "alt": "JAM en tenue de soirée au Gala de l'ESSEC",
-      "accroche": "Costume et guitare",
-      "texte": "On commence en fond sonore pendant le dîner, on finit avec toute la salle debout."
+      "image": "img/salle-gala.webp",
+      "alt": "Public bras levés devant JAM au Gala de l'ESSEC",
+      "cadrage": "50% 60%"
     },
     {
       "titre": "Bar",
-      "image": "img/ambiance-bar.webp",
-      "alt": "Saxophoniste et chanteuses de JAM dans un bar",
-      "accroche": "Serrés au comptoir",
-      "texte": "Rock, pop et variété à deux mètres du public. Les refrains, c'est vous qui les chantez."
+      "image": "img/salle-bar.webp",
+      "alt": "Public qui chante avec JAM au Paname Brewing Company",
+      "cadrage": "60% 45%"
     },
     {
-      "titre": "Soirée",
-      "image": "img/ambiance-soiree.webp",
-      "alt": "Public bras levés pendant un concert de JAM",
-      "accroche": "Plus personne n'est assis",
-      "texte": "WEI, soirées étudiantes, festivals : uniquement des morceaux que tout le monde connaît par cœur."
+      "titre": "Cocktail",
+      "image": "img/salle-entreprise.webp",
+      "alt": "Chanteuse et guitariste de JAM lors d'une soirée chez EY",
+      "cadrage": "60% 30%"
+    },
+    {
+      "titre": "Scène",
+      "image": "img/salle-scene.webp",
+      "alt": "JAM sur scène sous des lumières rouges",
+      "cadrage": "50% 45%"
     }
   ],
   "tarifs": {
@@ -256,5 +218,59 @@
         "prix": 200
       }
     ]
-  }
+  },
+  "lieuxFond": [
+    {
+      "image": "img/lieu-huawei.webp"
+    },
+    {
+      "image": "img/lieu-ey.webp"
+    }
+  ],
+  "instruments": [
+    {
+      "titre": "Chant",
+      "image": "img/inst-chant.webp",
+      "cadrage": "38% 50%"
+    },
+    {
+      "titre": "Guitare",
+      "image": "img/inst-guitare.webp",
+      "cadrage": "55% 50%"
+    },
+    {
+      "titre": "Saxophone",
+      "image": "img/inst-saxophone.webp",
+      "cadrage": "45% 50%"
+    },
+    {
+      "titre": "Basse",
+      "image": "img/inst-basse.webp",
+      "cadrage": "45% 50%"
+    },
+    {
+      "titre": "Trompette",
+      "image": "img/inst-trompette.webp"
+    },
+    {
+      "titre": "Batterie",
+      "image": "img/inst-batterie.webp",
+      "cadrage": "50% 50%"
+    },
+    {
+      "titre": "Trombone",
+      "image": "img/inst-trombone.webp",
+      "cadrage": "58% 50%"
+    },
+    {
+      "titre": "Piano",
+      "image": "img/inst-claviers.webp",
+      "cadrage": "38% 50%"
+    },
+    {
+      "titre": "Guitare folk",
+      "image": "img/inst-acoustique.webp",
+      "cadrage": "62% 50%"
+    }
+  ]
 }
