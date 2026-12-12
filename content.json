@@ -1,0 +1,46 @@
+{
+  "accueil": { "image": "img/cut-loop.webp", "alt": "Le groupe JAM au Loop, t-shirt de l'asso en main" },
+  "equipe": { "image": "img/cut-team.webp", "alt": "Toute l'équipe de JAM avec ses instruments" },
+  "concertsImage": { "image": "img/cut-guitar.webp", "alt": "Guitariste de JAM en plein solo" },
+  "contact": { "image": "img/loop-trio.webp", "alt": "Trois musiciens de JAM guitares levées sur la scène du Loop" },
+  "affiches": [
+    { "image": "img/affiche-artys.webp", "titre": "Don't Stop the Arty's", "date": "16 novembre 2026" },
+    { "image": "img/affiche-integrafoys.webp", "titre": "Intégrafoy's", "date": "12 octobre 2026" },
+    { "image": "img/affiche-shamrock.webp", "titre": "Soirée JAM x Sham", "date": "11 septembre 2026" },
+    { "image": "img/affiche-open-stage.webp", "titre": "Soirée Open Stage", "date": "11 septembre 2026" },
+    { "image": "img/affiche-fete-musique.webp", "titre": "Fête de la musique", "date": "21 juin 2026" }
+  ],
+  "concerts": [
+    { "titre": "Le Loop", "detail": "Novembre 2026" },
+    { "titre": "Lutte contre le cancer du sein", "detail": "Octobre 2026" },
+    { "titre": "Nuit de l'ESSEC", "detail": "Plus de 5000 personnes" },
+    { "titre": "Gala de l'École du Louvre", "detail": "Gala" },
+    { "titre": "Ciné Qua Non", "detail": "Festival" },
+    { "titre": "Huawei", "detail": "Cocktail d'entreprise" },
+    { "titre": "EY", "detail": "Soirée d'entreprise" },
+    { "titre": "Paname Brewing Company", "detail": "Bar" }
+  ],
+  "ambiances": [
+    { "image": "img/guitares.webp", "alt": "Deux guitaristes de JAM face à face", "titre": "Pour danser", "texte": "Galas, WEI, bars et soirées. Variété française, rock et pop que tout le monde connaît par cœur." },
+    { "image": "img/sax.webp", "alt": "Saxophoniste de JAM", "titre": "Pour se poser", "texte": "Brunchs, cocktails et soirées d'entreprise. Standards de jazz, soul et bossa nova." }
+  ],
+  "scene": [
+    { "titre": "Voix", "image": "img/voix.webp", "alt": "Chanteuse de JAM au micro" },
+    { "titre": "Guitare", "image": "img/solo.webp", "alt": "Guitariste de JAM en solo" },
+    { "titre": "Basse", "image": "img/basse.webp", "alt": "Bassiste de JAM" },
+    { "titre": "Batterie", "image": "img/batterie.webp", "alt": "Batteur de JAM" },
+    { "titre": "Piano", "image": "img/piano.webp", "alt": "Pianiste de JAM" },
+    { "titre": "Saxophone", "image": "img/sax.webp", "alt": "Saxophoniste de JAM" }
+  ],
+  "photos": [
+    { "image": "img/loop-groupe.webp", "alt": "Le groupe JAM au complet au Loop", "format": "grand" },
+    { "image": "img/oct-guitare.webp", "alt": "Chanteur et guitariste de JAM", "format": "carre" },
+    { "image": "img/batterie.webp", "alt": "Batteur de JAM tout sourire", "format": "carre" },
+    { "image": "img/choeurs.webp", "alt": "Trois chanteuses de JAM au Loop", "format": "large" },
+    { "image": "img/loop-scene.webp", "alt": "Chanteur, batteur et bassiste de JAM au Loop", "format": "large" },
+    { "image": "img/oct-chant.webp", "alt": "Chanteur de JAM sur scène", "format": "carre" },
+    { "image": "img/piano.webp", "alt": "Pianiste de JAM", "format": "carre" },
+    { "image": "img/chant.webp", "alt": "Chanteur de JAM au micro", "format": "large" },
+    { "image": "img/team.webp", "alt": "L'équipe de JAM sur le campus", "format": "large" }
+  ]
+}

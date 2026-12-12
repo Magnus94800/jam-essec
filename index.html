@@ -8,119 +8,82 @@
   <meta property="og:title" content="JAM ESSEC" />
   <meta property="og:description" content="Le groupe live des musiciens de l'ESSEC depuis 1980." />
   <meta property="og:image" content="https://magnus94800.github.io/jam-essec/img/share.jpg" />
-  <meta name="theme-color" content="#ffd72e" />
+  <meta name="theme-color" content="#e3170a" />
   <link rel="icon" href="img/logo.png" />
+  <link rel="preload" href="content.json" as="fetch" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@100..125,500..900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=10" />
 </head>
 <body>
+<!-- Les photos, affiches et listes viennent de content.json. -->
 
 <header class="nav">
   <a href="#top" class="brand">JAM ESSEC</a>
   <nav>
+    <a href="#affiches">Affiches</a>
     <a href="#concerts">Concerts</a>
-    <a href="#vibes">Répertoire</a>
     <a href="#photos">Photos</a>
-    <a href="#booking">Contact</a>
+    <a href="#contact">Contact</a>
   </nav>
 </header>
 
 <main>
 <section class="hero" id="top">
-  <div class="shard" data-color="teal" aria-hidden="true"></div>
+  <div class="shard" aria-hidden="true"></div>
   <h1 class="logo">JAM</h1>
-  <p class="hero-sub">Les musiciens de l'ESSEC.<br />En live depuis 1980.</p>
-  <img class="hero-cut" src="img/cut-team.webp" width="1700" height="1343" alt="Toute l'équipe de JAM avec ses instruments" />
+  <img class="hero-cut sticker" data-content="accueil" alt="" />
+</section>
+
+<section class="affiches jag" id="affiches">
+  <h2 class="title">À l'affiche</h2>
+  <div class="stage-rail"><ul class="drapes" data-list="affiches"></ul></div>
 </section>
 
 <section class="about jag">
-  <h2 class="about-text">On joue du rock, de la pop, de la variété, du jazz et de la soul. <em>Partout où on nous invite.</em></h2>
-  <dl class="facts">
-    <div><dt>1980</dt><dd>année de création</dd></div>
-    <div><dt>10+</dt><dd>instruments différents</dd></div>
-    <div><dt>5000+</dt><dd>personnes à la Nuit de l'ESSEC</dd></div>
-  </dl>
-  <img class="about-cut" src="img/cut-guitar.webp" alt="Guitariste de JAM en plein solo" loading="lazy" />
+  <div>
+    <h2 class="about-text">Les musiciens de l'ESSEC, en live depuis 1980.</h2>
+    <p>Rock, pop, variété, jazz ou soul&nbsp;: on joue sur le campus et partout où on nous invite.</p>
+  </div>
+  <img class="about-cut sticker" data-content="equipe" alt="" loading="lazy" />
 </section>
 
 <section class="concerts jag" id="concerts">
   <h2 class="title">On a joué là</h2>
-  <div class="features">
-    <figure><img src="img/loop-trio.webp" alt="Trois guitaristes de JAM sur la scène du Loop" loading="lazy" /><figcaption><b>Le Loop</b><span>Novembre 2026</span></figcaption></figure>
-    <figure><img src="img/piano.webp" alt="Pianiste de JAM au concert contre le cancer du sein" loading="lazy" /><figcaption><b>Concert de lutte contre le cancer du sein</b><span>Octobre 2026</span></figcaption></figure>
-  </div>
-  <ul class="vignettes">
-    <li><b>Intégrafoy's</b><span>Le Foy's, oct. 2026</span></li>
-    <li><b>Open Stage × Shamrock</b><span>Le Tennessee, sept. 2026</span></li>
-    <li><b>Fête de la musique</b><span>Déclic Café, juin 2026</span></li>
-    <li><b>Nuit de l'ESSEC</b><span>Plus de 5000 personnes</span></li>
-    <li><b>Gala de l'École du Louvre</b><span>Gala</span></li>
-    <li><b>Ciné Qua Non</b><span>Festival</span></li>
-    <li><b>Huawei</b><span>Cocktail d'entreprise</span></li>
-    <li><b>EY</b><span>Soirée d'entreprise</span></li>
-    <li><b>Paname Brewing Company</b><span>Bar</span></li>
-  </ul>
+  <ul class="vignettes" data-list="concerts"></ul>
+  <img class="concerts-cut sticker" data-content="concertsImage" alt="" loading="lazy" />
 </section>
 
-<section class="vibes jag" id="vibes">
+<section class="vibes jag" id="ambiances">
   <h2 class="title">Deux ambiances</h2>
-  <div class="vibe-row">
-    <article>
-      <img src="img/guitares.webp" alt="Deux guitaristes de JAM face à face" loading="lazy" />
-      <h3>Pour danser</h3>
-      <p>Galas, WEI, bars et soirées. Variété française, rock et pop que tout le monde connaît par cœur.</p>
-    </article>
-    <article>
-      <img src="img/sax.webp" alt="Saxophoniste de JAM" loading="lazy" />
-      <h3>Pour se poser</h3>
-      <p>Brunchs, cocktails et soirées d'entreprise. Standards de jazz, soul et bossa nova.</p>
-    </article>
-  </div>
+  <div class="vibe-row" data-list="ambiances"></div>
   <p class="vibes-foot">Vous hésitez&nbsp;? On peut changer de setlist en plein concert.</p>
 </section>
 
 <section class="stage jag">
-  <div class="stage-list">
+  <div>
     <h2>Sur scène</h2>
-    <ul>
-      <li><button type="button" data-img="img/voix.webp" data-alt="Chanteuse de JAM au micro" aria-pressed="true">Voix</button></li>
-      <li><button type="button" data-img="img/solo.webp" data-alt="Guitariste de JAM en solo" aria-pressed="false">Guitare</button></li>
-      <li><button type="button" data-img="img/basse.webp" data-alt="Bassiste de JAM" aria-pressed="false">Basse</button></li>
-      <li><button type="button" data-img="img/batterie.webp" data-alt="Batteur de JAM" aria-pressed="false">Batterie</button></li>
-      <li><button type="button" data-img="img/piano.webp" data-alt="Pianiste de JAM" aria-pressed="false">Piano</button></li>
-      <li><button type="button" data-img="img/sax.webp" data-alt="Saxophoniste de JAM" aria-pressed="false">Saxophone</button></li>
-    </ul>
+    <ul class="stage-list" data-list="scene"></ul>
   </div>
   <div class="tv">
-    <div class="tv-screen"><img id="tv-img" src="img/voix.webp" alt="Chanteuse de JAM au micro" /></div>
+    <div class="tv-screen"><img id="tv-img" alt="" /></div>
     <div class="tv-side" aria-hidden="true"><i></i><i></i></div>
   </div>
 </section>
 
 <section class="photos jag" id="photos">
   <h2 class="title">Cette année</h2>
-  <div class="wall">
-    <img class="w2" src="img/choeurs.webp" alt="Trois chanteuses de JAM au Loop" loading="lazy" />
-    <img src="img/oct-guitare.webp" alt="Chanteur et guitariste de JAM en pull rose" loading="lazy" />
-    <img src="img/batterie.webp" alt="Batteur de JAM tout sourire" loading="lazy" />
-    <img src="img/oct-chant.webp" alt="Chanteur de JAM sur scène" loading="lazy" />
-    <img class="w2" src="img/loop-scene.webp" alt="Chanteur, batteur et bassiste de JAM au Loop" loading="lazy" />
-    <img src="img/solo.webp" alt="Guitariste de JAM en solo" loading="lazy" />
-    <img class="w2" src="img/team.webp" alt="L'équipe de JAM sur le campus" loading="lazy" />
-    <img class="w2" src="img/chant.webp" alt="Chanteur de JAM au micro" loading="lazy" />
-  </div>
+  <div class="wall" data-list="photos"></div>
 </section>
 
-<section class="booking jag" id="booking">
-  <div class="shard" data-color="yellow" aria-hidden="true"></div>
-  <div class="booking-copy">
+<section class="contact jag" id="contact">
+  <img class="contact-photo" data-content="contact" alt="" loading="lazy" />
+  <div class="contact-panel">
     <h2>Faites<br />jouer JAM</h2>
     <p>Dites-nous la date, le lieu et l'ambiance. On s'adapte à votre budget&nbsp;: JAM est une association à but non lucratif, tout ce qu'on gagne sert au matériel et à la vie de l'asso.</p>
     <a class="cta" href="https://www.instagram.com/jam.essec/" target="_blank" rel="noopener">Écrire sur Instagram</a>
   </div>
-  <img class="booking-cut" src="img/cut-duo.webp" alt="Bassiste et guitariste de JAM sur scène" loading="lazy" />
 </section>
 </main>
 
@@ -130,8 +93,13 @@
   <a href="#top">Haut de page</a>
 </footer>
 
+<dialog class="zoom" aria-label="Affiche en grand">
+  <button type="button" class="zoom-close">Fermer</button>
+  <img alt="" />
+</dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="main.js?v=4"></script>
+<script src="main.js?v=8"></script>
 </body>
 </html>

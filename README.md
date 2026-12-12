@@ -14,16 +14,15 @@ puis ouvrir http://localhost:8000
 
 ## Modifier le contenu
 
-- **Textes** : tout est dans `index.html`
-- **Photos** : dossier `img/` (remplacer un fichier en gardant le même nom suffit)
-- **Couleurs / typos** : variables en haut de `style.css`
+Photos, affiches et listes de concerts sont dans `content.json`. Pour ajouter une affiche :
+déposer l'image dans `img/`, puis ajouter une ligne en haut de la liste `affiches`.
+
+- `accueil`, `equipe`, `concertsImage` : images détourées (PNG ou WebP transparent, contour blanc inclus)
+- `contact` : grande photo du bas de page
+- `photos` : `format` vaut `carre`, `large` ou `grand`
+- **Textes fixes** : `index.html`
+- **Couleurs** : noir, blanc, rouge, jaune, en haut de `style.css`
 - **Animations** : `main.js`
-
-## À mettre à jour par le bureau actuel
-
-- Lien Instagram / contact booking (section `#booking` et footer)
-- Liste des concerts (section `#concerts`)
-- Photos : celles en ligne viennent du compte Instagram @jam.essec (juillet à novembre 2026)
 
 ## Mise en ligne
 
