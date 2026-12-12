@@ -162,22 +162,22 @@
   "ambiances": [
     {
       "titre": "Gala",
-      "image": "img/salle-gala.webp?v=5",
+      "image": "img/salle-gala.webp?v=8",
       "alt": "Public bras levés devant JAM au Gala de l'ESSEC"
     },
     {
       "titre": "Bar",
-      "image": "img/salle-bar.webp?v=5",
+      "image": "img/salle-bar.webp?v=8",
       "alt": "Public qui chante avec JAM au Paname Brewing Company"
     },
     {
       "titre": "Entreprise",
-      "image": "img/salle-entreprise.webp?v=5",
+      "image": "img/salle-entreprise.webp?v=8",
       "alt": "JAM en concert dans les locaux d'EY : guitare, chant et basse"
     },
     {
       "titre": "Scène",
-      "image": "img/salle-scene.webp?v=5",
+      "image": "img/salle-scene.webp?v=8",
       "alt": "Le groupe JAM au complet sur scène : trompette, basse, chant, batterie et guitare"
     }
   ],
