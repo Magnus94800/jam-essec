@@ -195,18 +195,18 @@
     },
     {
       "titre": "Bar",
-      "image": "img/salle-bar.webp?v=10",
-      "alt": "Saxophoniste de JAM au milieu du public d'un bar"
+      "image": "img/salle-bar.webp?v=11",
+      "alt": "Chanteuse et chanteur de JAM à pleine voix dans un bar"
     },
     {
       "titre": "Entreprise",
-      "image": "img/salle-entreprise.webp?v=10",
-      "alt": "JAM en concert dans les locaux d'EY : guitare, chant et basse"
+      "image": "img/salle-entreprise.webp?v=11",
+      "alt": "Chanteuse et bassiste de JAM en concert dans les locaux d'EY"
     },
     {
       "titre": "Scène",
-      "image": "img/salle-scene.webp?v=10",
-      "alt": "Le groupe JAM au complet sur scène : trompette, basse, chant, batterie et guitare"
+      "image": "img/salle-scene.webp?v=11",
+      "alt": "Trompettiste, bassiste et chanteuse de JAM sur scène"
     }
   ],
   "tarifs": {

@@ -125,13 +125,14 @@
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
   const clamp = gsap.utils.clamp;
-  const across = (trigger, extra) => ({ trigger, start: "top top", end: "bottom bottom", scrub: 0.25, invalidateOnRefresh: true, ...extra });
+  const bar = () => $(".nav").offsetHeight; // la bande de menu couvre le haut de l'écran
+  const across = (trigger, extra) => ({ trigger, start: () => `top ${bar()}`, end: "bottom bottom", scrub: 0.25, invalidateOnRefresh: true, ...extra });
 
   /* Affiches : elles défilent de côté devant le titre */
   gsap.matchMedia().add("(min-width: 901px)", () => {
     const box = $(".affiches"), list = $(".posters"), title = $(".run-title");
     const far = () => list.scrollWidth - innerWidth;
-    const size = () => { box.style.height = `${innerHeight + far()}px`; };
+    const size = () => { box.style.height = `${$(".run").offsetHeight + far()}px`; };
     size();
     ScrollTrigger.addEventListener("refreshInit", size);
     gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: across(box) })
@@ -154,7 +155,6 @@
       const [bg, fg] = looks[n % looks.length];
       band.style.setProperty("--bg", `var(--${bg})`);
       band.style.setProperty("--fg", `var(--${fg})`);
-      band.dataset.ink = fg;
       people.forEach((p, i) => p.classList.toggle("on", i === n));
       name.textContent = c.instruments[n].titre;
     };
@@ -163,7 +163,7 @@
     gsap.set(ring, { z: depth, rotationX: -4, rotationY: 0 });
     const turnTo = gsap.quickTo(ring, "rotationY", { duration: 0.3, ease: "power2.out" });
     ScrollTrigger.create({
-      trigger: band, start: "top top", end: "bottom bottom",
+      trigger: band, start: () => `top ${bar()}`, end: "bottom bottom",
       onRefresh: () => gsap.set(ring, { z: depth() }),
       onUpdate: (s) => {
         const t = s.progress * (people.length - 1), i = Math.floor(t);
@@ -179,6 +179,8 @@
   if (rooms.length) {
     const tl = gsap.timeline({ defaults: { ease: "power2.out" }, scrollTrigger: across(".adapt") });
     const lean = [-6, 5, 4, -5];
+    // centrage en % : reste juste même si les photos se chargent après
+    gsap.set(rooms, { xPercent: -50, yPercent: -50 });
     rooms.forEach((r, i) => tl.fromTo(r,
       { y: () => innerHeight * 1.1, x: () => innerWidth * (i % 2 ? 0.2 : -0.2), rotation: i % 2 ? 32 : -32 },
       { y: 0, x: 0, rotation: lean[i % lean.length], duration: 1 }, 0.25 + i * 0.75));
@@ -189,7 +191,7 @@
   gsap.fromTo(".about-cut", { yPercent: 18 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".about", start: "top 75%", end: "bottom bottom", scrub: 0.25 } });
 
   /* Galerie : le titre traverse l'écran, les bandes glissent en sens inverse */
-  gsap.fromTo(".photos .title", { x: () => innerWidth * 0.55 }, { x: () => -innerWidth * 0.12, ease: "none", scrollTrigger: { trigger: ".photos", start: "top bottom", end: "center center", scrub: 0.25, invalidateOnRefresh: true } });
+  gsap.fromTo(".photos .title", { x: () => innerWidth * 0.5 }, { x: 0, ease: "none", scrollTrigger: { trigger: ".photos", start: "top 85%", end: "top 30%", scrub: 0.25, invalidateOnRefresh: true } });
   $$(".reel").forEach((r, i) => {
     const far = () => -(r.scrollWidth - innerWidth * 1.08) * 0.8;
     gsap.fromTo(r, { x: () => (i % 2 ? far() : 0) }, { x: () => (i % 2 ? 0 : far()), ease: "none",
@@ -200,23 +202,5 @@
   $$(".logos li").forEach((n, i) => n.style.setProperty("--i", i));
   ScrollTrigger.create({ trigger: ".logos", start: "top 80%", once: true, onEnter: () => $(".logos").classList.add("neon") });
 
-  /* Menu : caché en descendant, visible en remontant, dans la couleur de la rubrique */
-  const nav = $(".nav"), inks = $$("[data-ink]");
-  let marks = [], from = scrollY;
-  const ink = () => {
-    const at = marks.findLast((m) => m.top <= scrollY + 50);
-    if (at) nav.style.setProperty("--ink", `var(--${at.n.dataset.ink})`);
-  };
-  const measure = () => { marks = inks.map((n) => ({ n, top: n.getBoundingClientRect().top + scrollY })); ink(); };
-  ScrollTrigger.addEventListener("refresh", measure);
-  addEventListener("scroll", () => {
-    const d = scrollY - from;
-    if (Math.abs(d) < 12) return; // petits tremblements ignorés
-    from = scrollY;
-    const away = d > 0 && scrollY > innerHeight * 0.3;
-    nav.classList.toggle("away", away);
-    if (!away) ink();
-  }, { passive: true });
-  measure();
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 })();
