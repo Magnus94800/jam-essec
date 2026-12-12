@@ -2,7 +2,7 @@
 
 Site de **JAM**, l'association des musiciens de l'ESSEC (live since 1980).
 
-Site statique (HTML / CSS / JS), sans build : GSAP (ScrollTrigger, Draggable) chargé depuis un CDN. DA pop / collage : aplats saturés, éclats, photos détourées, tickets et polaroids déplaçables.
+Site statique (HTML / CSS / JS), sans build. GSAP est chargé depuis un CDN pour les animations.
 
 ## Lancer en local
 
@@ -22,8 +22,8 @@ puis ouvrir http://localhost:8000
 ## À mettre à jour par le bureau actuel
 
 - Lien Instagram / contact booking (section `#booking` et footer)
-- Liste des scènes (section `#scenes`) avec les events de l'année en cours
-- Photos de la saison en cours
+- Liste des concerts (section `#concerts`)
+- Photos : celles en ligne viennent du compte Instagram @jam.essec (juillet à novembre 2026)
 
 ## Mise en ligne
 

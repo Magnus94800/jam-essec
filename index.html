@@ -3,210 +3,135 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>JAM ESSEC — Live since 1980</title>
-  <meta name="description" content="JAM, le groupe live des musiciens de l'ESSEC depuis 1980. Galas, soirées, festivals, events pros." />
-  <meta property="og:title" content="JAM ESSEC — Live since 1980" />
-  <meta property="og:description" content="Le groupe live des musiciens de l'ESSEC. Rock, pop, variété, jazz, soul, bossa." />
-  <meta property="og:image" content="img/stage-red.jpg" />
+  <title>JAM ESSEC, les musiciens de l'ESSEC depuis 1980</title>
+  <meta name="description" content="JAM, le groupe live des musiciens de l'ESSEC depuis 1980. Galas, soirées, festivals, événements d'entreprise." />
+  <meta property="og:title" content="JAM ESSEC" />
+  <meta property="og:description" content="Le groupe live des musiciens de l'ESSEC depuis 1980." />
+  <meta property="og:image" content="https://magnus94800.github.io/jam-essec/img/share.jpg" />
+  <meta name="theme-color" content="#ffd72e" />
   <link rel="icon" href="img/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..900&family=Rye&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@100..125,500..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
 
-<!-- ============ HERO ============ -->
+<header class="nav">
+  <a href="#top" class="brand">JAM ESSEC</a>
+  <nav>
+    <a href="#concerts">Concerts</a>
+    <a href="#vibes">Répertoire</a>
+    <a href="#photos">Photos</a>
+    <a href="#booking">Contact</a>
+  </nav>
+</header>
+
+<main>
 <section class="hero" id="top">
-  <div class="burst burst-hero" aria-hidden="true"></div>
-
-  <header class="hero-nav">
-    <a href="#top" class="brand">JAM.ESSEC</a>
-    <nav class="links">
-      <a href="#scenes">Concerts</a>
-      <a href="#vibes">Vibes</a>
-      <a href="#booking">Booking</a>
-    </nav>
-    <div class="socials">
-      <a href="https://www.instagram.com/jam.essec/" target="_blank" rel="noopener" aria-label="Instagram de JAM">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17.3" cy="6.7" r="1.4" fill="currentColor"/></svg>
-      </a>
-      <a href="#booking" aria-label="Booker JAM">
-        <svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>
-      </a>
-    </div>
-  </header>
-
-  <h1 class="logo" aria-label="JAM ESSEC">
-    <span class="logo-jam">JAM</span>
-    <span class="logo-essec">ESSEC</span>
-  </h1>
-
-  <div class="hero-cut" data-depth="0.12">
-    <img src="img/cut-crew.webp" alt="Des membres de JAM posant avec le t-shirt de l'asso" />
-  </div>
-
-  <div class="badge badge-hero" aria-hidden="true">
-    <svg viewBox="0 0 200 200"><defs><path id="c1" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
-      <text><textPath href="#c1">LIVE SINCE 1980 ★ LIVE SINCE 1980 ★ LIVE SINCE 1980 ★</textPath></text></svg>
-    <img src="img/cut-drums.webp" alt="" />
-  </div>
-
-  <span class="tag tag-green t1">100% live</span>
-  <span class="tag tag-pink t2">0% playback</span>
+  <div class="shard" data-color="teal" aria-hidden="true"></div>
+  <h1 class="logo">JAM</h1>
+  <p class="hero-sub">Les musiciens de l'ESSEC.<br />En live depuis 1980.</p>
+  <img class="hero-cut" src="img/cut-team.webp" width="1700" height="1343" alt="Toute l'équipe de JAM avec ses instruments" />
 </section>
 
-<!-- ============ ABOUT ============ -->
-<section class="about">
-  <p class="slash">/about</p>
-  <h2 class="about-text">
-    JAM est le groupe <span class="o">live</span> de l'ESSEC depuis <span class="o">1980</span>. Rock, pop, variété, jazz, soul&nbsp;: on joue <span class="o">tout</span>, <span class="o">partout</span>, et le public en redemande.
-  </h2>
-  <div class="about-cuts">
-    <img class="cut-a" src="img/cut-guitar.webp" alt="Guitariste de JAM en concert" loading="lazy" />
-    <img class="cut-b" src="img/cut-trombone.webp" alt="Tromboniste de JAM" loading="lazy" />
-  </div>
-  <div class="facts">
-    <div class="fact f-teal"><b>1980</b><span>première jam</span></div>
-    <div class="fact f-orange"><b>10+</b><span>instruments</span></div>
-    <div class="fact f-pink"><b>5000+</b><span>personnes à la Nuit de l'ESSEC</span></div>
-  </div>
+<section class="about jag">
+  <h2 class="about-text">On joue du rock, de la pop, de la variété, du jazz et de la soul. <em>Partout où on nous invite.</em></h2>
+  <dl class="facts">
+    <div><dt>1980</dt><dd>année de création</dd></div>
+    <div><dt>10+</dt><dd>instruments différents</dd></div>
+    <div><dt>5000+</dt><dd>personnes à la Nuit de l'ESSEC</dd></div>
+  </dl>
+  <img class="about-cut" src="img/cut-guitar.webp" alt="Guitariste de JAM en plein solo" loading="lazy" />
 </section>
 
-<!-- ============ MARQUEE ============ -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-in">
-    <span>ROCK</span><i>★</i><span>POP</span><i>★</i><span>VARIÉTÉ FR</span><i>★</i><span>FUNK</span><i>★</i><span>JAZZ</span><i>★</i><span>SOUL</span><i>★</i><span>BOSSA NOVA</span><i>★</i>
-    <span>ROCK</span><i>★</i><span>POP</span><i>★</i><span>VARIÉTÉ FR</span><i>★</i><span>FUNK</span><i>★</i><span>JAZZ</span><i>★</i><span>SOUL</span><i>★</i><span>BOSSA NOVA</span><i>★</i>
+<section class="concerts jag" id="concerts">
+  <h2 class="title">On a joué là</h2>
+  <div class="features">
+    <figure><img src="img/loop-trio.webp" alt="Trois guitaristes de JAM sur la scène du Loop" loading="lazy" /><figcaption><b>Le Loop</b><span>Novembre 2026</span></figcaption></figure>
+    <figure><img src="img/piano.webp" alt="Pianiste de JAM au concert contre le cancer du sein" loading="lazy" /><figcaption><b>Concert de lutte contre le cancer du sein</b><span>Octobre 2026</span></figcaption></figure>
   </div>
-</div>
-
-<!-- ============ SCENES (tickets) ============ -->
-<section class="scenes jag-top" id="scenes">
-  <div class="burst burst-scenes" aria-hidden="true"></div>
-  <img class="scenes-cut l" src="img/cut-sax.webp" alt="Saxophoniste de JAM" loading="lazy" />
-  <img class="scenes-cut r" src="img/cut-ey.webp" alt="Guitariste-chanteur de JAM" loading="lazy" />
-  <h2 class="scenes-title">ON A<br />JOUÉ<br />LÀ !!!</h2>
-  <p class="scenes-hint">↓ attrape un ticket, ils se déplacent ↓</p>
-  <div class="tickets">
-    <div class="ticket recent"><small>Oct. 2026 · Le Foy's</small><b>Intégrafoy's</b><em>TICKET</em></div>
-    <div class="ticket recent"><small>Sept. 2026 · Le Tennessee</small><b>Open Stage × Shamrock</b><em>TICKET</em></div>
-    <div class="ticket recent"><small>21 juin 2026</small><b>Fête de la musique au Déclic Café</b><em>TICKET</em></div>
-    <div class="ticket"><small>Gala</small><b>Gala de l'ESSEC</b><em>TICKET</em></div>
-    <div class="ticket"><small>5000+ pers.</small><b>Nuit de l'ESSEC</b><em>TICKET</em></div>
-    <div class="ticket"><small>Gala</small><b>École du Louvre</b><em>TICKET</em></div>
-    <div class="ticket"><small>Festival</small><b>Le Loop — HEC</b><em>TICKET</em></div>
-    <div class="ticket"><small>Festival</small><b>Ciné Qua Non</b><em>TICKET</em></div>
-    <div class="ticket"><small>Corporate</small><b>Cocktail Huawei</b><em>TICKET</em></div>
-    <div class="ticket"><small>Corporate</small><b>Soirée chez EY</b><em>TICKET</em></div>
-    <div class="ticket"><small>Brunch</small><b>Sur une péniche</b><em>TICKET</em></div>
-    <div class="ticket"><small>Bar</small><b>Paname Brewing</b><em>TICKET</em></div>
-    <div class="ticket"><small>WEI</small><b>Masters Spé.</b><em>TICKET</em></div>
-  </div>
-</section>
-
-<!-- ============ VIBES ============ -->
-<section class="vibes jag-top" id="vibes">
-  <div class="clouds" aria-hidden="true"></div>
-  <h2 class="vibes-title"><span>DEUX</span><span>VIBES</span></h2>
-
-  <div class="vibe-row">
-    <article class="vibe vibe-fire">
-      <div class="tv">
-        <div class="tv-screen"><img src="img/dance.jpg" alt="Le public danse pendant un concert de JAM" loading="lazy" /></div>
-        <div class="tv-knobs"><i></i><i></i></div>
-      </div>
-      <span class="label label-green">MODE FEU 🔥</span>
-      <p>Galas, WEI, bars, soirées&nbsp;: variété française, rock et pop internationale. Vos invités chantent, dansent, et réclament un dernier morceau.</p>
-    </article>
-    <article class="vibe vibe-velvet">
-      <div class="polaroid">
-        <img src="img/boat.jpg" alt="JAM pendant un brunch sur une péniche" loading="lazy" />
-        <span>brunch sur la Seine ♡</span>
-      </div>
-      <span class="label label-pink">MODE VELOURS 🍸</span>
-      <p>Brunchs, cocktails, soirées pros&nbsp;: standards de jazz, soul &amp; bossa nova, joués avec élégance en fond.</p>
-    </article>
-  </div>
-  <p class="vibes-foot">Pas sûr·e&nbsp;? <span>On adapte la setlist en plein concert.</span></p>
-</section>
-
-<!-- ============ SETLIST / PHOTOS ============ -->
-<section class="setlist jag-top">
-  <h2 class="setlist-bg" aria-hidden="true">SUR<br />SCÈNE</h2>
-  <ul class="setlist-list">
-    <li data-img="img/stage-red.jpg">SECTION CUIVRES</li>
-    <li data-img="img/drums.jpg">BATTERIE QUI TAPE</li>
-    <li data-img="img/bar-sing.jpg">VOIX QUI PORTENT</li>
-    <li data-img="img/guitars.jpg">GUITARES SATURÉES</li>
-    <li data-img="img/keys.jpg">CLAVIERS SOYEUX</li>
-    <li data-img="img/sax-duo.jpg">SAXO QUI SWINGUE</li>
-    <li data-img="img/crowd.jpg">PUBLIC EN FEU</li>
+  <ul class="vignettes">
+    <li><b>Intégrafoy's</b><span>Le Foy's, oct. 2026</span></li>
+    <li><b>Open Stage × Shamrock</b><span>Le Tennessee, sept. 2026</span></li>
+    <li><b>Fête de la musique</b><span>Déclic Café, juin 2026</span></li>
+    <li><b>Nuit de l'ESSEC</b><span>Plus de 5000 personnes</span></li>
+    <li><b>Gala de l'École du Louvre</b><span>Gala</span></li>
+    <li><b>Ciné Qua Non</b><span>Festival</span></li>
+    <li><b>Huawei</b><span>Cocktail d'entreprise</span></li>
+    <li><b>EY</b><span>Soirée d'entreprise</span></li>
+    <li><b>Paname Brewing Company</b><span>Bar</span></li>
   </ul>
-  <div class="setlist-tv">
-    <div class="tv big">
-      <div class="tv-screen"><img id="setlist-img" src="img/stage-red.jpg" alt="Photo de concert de JAM" loading="lazy" /></div>
-      <div class="tv-knobs"><i></i><i></i></div>
-    </div>
-    <div class="badge badge-tv" aria-hidden="true">
-      <svg viewBox="0 0 200 200"><defs><path id="c2" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
-        <text><textPath href="#c2">SURVOLE LA LISTE ★ SURVOLE LA LISTE ★ </textPath></text></svg>
-      <span>▶</span>
-    </div>
-  </div>
+</section>
 
-  <div class="wanted">
-    <p class="w-head">WANTED</p>
-    <div class="w-photo"><img src="img/ig-jul04.jpg" alt="Photo de groupe de JAM en 2026" loading="lazy" /></div>
-    <p class="w-name">MUSICIEN·NES</p>
-    <p class="w-sub">Batteurs, cuivres, voix, claviers… On recrute chaque année sur audition à la rentrée.</p>
+<section class="vibes jag" id="vibes">
+  <h2 class="title">Deux ambiances</h2>
+  <div class="vibe-row">
+    <article>
+      <img src="img/guitares.webp" alt="Deux guitaristes de JAM face à face" loading="lazy" />
+      <h3>Pour danser</h3>
+      <p>Galas, WEI, bars et soirées. Variété française, rock et pop que tout le monde connaît par cœur.</p>
+    </article>
+    <article>
+      <img src="img/sax.webp" alt="Saxophoniste de JAM" loading="lazy" />
+      <h3>Pour se poser</h3>
+      <p>Brunchs, cocktails et soirées d'entreprise. Standards de jazz, soul et bossa nova.</p>
+    </article>
+  </div>
+  <p class="vibes-foot">Vous hésitez&nbsp;? On peut changer de setlist en plein concert.</p>
+</section>
+
+<section class="stage jag">
+  <div class="stage-list">
+    <h2>Sur scène</h2>
+    <ul>
+      <li><button type="button" data-img="img/voix.webp" data-alt="Chanteuse de JAM au micro" aria-pressed="true">Voix</button></li>
+      <li><button type="button" data-img="img/solo.webp" data-alt="Guitariste de JAM en solo" aria-pressed="false">Guitare</button></li>
+      <li><button type="button" data-img="img/basse.webp" data-alt="Bassiste de JAM" aria-pressed="false">Basse</button></li>
+      <li><button type="button" data-img="img/batterie.webp" data-alt="Batteur de JAM" aria-pressed="false">Batterie</button></li>
+      <li><button type="button" data-img="img/piano.webp" data-alt="Pianiste de JAM" aria-pressed="false">Piano</button></li>
+      <li><button type="button" data-img="img/sax.webp" data-alt="Saxophoniste de JAM" aria-pressed="false">Saxophone</button></li>
+    </ul>
+  </div>
+  <div class="tv">
+    <div class="tv-screen"><img id="tv-img" src="img/voix.webp" alt="Chanteuse de JAM au micro" /></div>
+    <div class="tv-side" aria-hidden="true"><i></i><i></i></div>
   </div>
 </section>
 
-<!-- ============ GALLERY ============ -->
-<section class="gallery jag-top">
-  <h2 class="gallery-title">LA GALERIE</h2>
-  <div class="pola-wall">
-    <figure class="pola"><img src="img/ig-nov26.jpg" alt="La team JAM 2026 avec le t-shirt de l’asso" loading="lazy" /><figcaption>team 2026 ♡</figcaption></figure>
-    <figure class="pola"><img src="img/ig-oct23.jpg" alt="Guitariste de JAM en concert" loading="lazy" /><figcaption>solo !!</figcaption></figure>
-    <figure class="pola"><img src="img/green.jpg" alt="JAM sous des lumières vertes" loading="lazy" /><figcaption>néon vert</figcaption></figure>
-    <figure class="pola"><img src="img/ig-jun04.jpg" alt="Le public au Déclic Café" loading="lazy" /><figcaption>déclic café</figcaption></figure>
-    <figure class="pola"><img src="img/singers.jpg" alt="Les chanteuses de JAM" loading="lazy" /><figcaption>refrain !!</figcaption></figure>
-    <figure class="pola"><img src="img/ig-jun07.jpg" alt="Guitariste de JAM en live le soir" loading="lazy" /><figcaption>golden hour</figcaption></figure>
-    <figure class="pola"><img src="img/mural.jpg" alt="JAM devant une fresque rouge" loading="lazy" /><figcaption>la fresque</figcaption></figure>
-    <figure class="pola"><img src="img/drums-smile.jpg" alt="Le batteur de JAM sourit" loading="lazy" /><figcaption>smile :)</figcaption></figure>
-    <figure class="pola"><img src="img/gala.jpg" alt="JAM pendant un gala" loading="lazy" /><figcaption>gala night</figcaption></figure>
-    <figure class="pola"><img src="img/hero.jpg" alt="JAM dans un bar bondé" loading="lazy" /><figcaption>bar plein</figcaption></figure>
+<section class="photos jag" id="photos">
+  <h2 class="title">Cette année</h2>
+  <div class="wall">
+    <img class="w2" src="img/choeurs.webp" alt="Trois chanteuses de JAM au Loop" loading="lazy" />
+    <img src="img/oct-guitare.webp" alt="Chanteur et guitariste de JAM en pull rose" loading="lazy" />
+    <img src="img/batterie.webp" alt="Batteur de JAM tout sourire" loading="lazy" />
+    <img src="img/oct-chant.webp" alt="Chanteur de JAM sur scène" loading="lazy" />
+    <img class="w2" src="img/loop-scene.webp" alt="Chanteur, batteur et bassiste de JAM au Loop" loading="lazy" />
+    <img src="img/solo.webp" alt="Guitariste de JAM en solo" loading="lazy" />
+    <img class="w2" src="img/team.webp" alt="L'équipe de JAM sur le campus" loading="lazy" />
+    <img class="w2" src="img/chant.webp" alt="Chanteur de JAM au micro" loading="lazy" />
   </div>
 </section>
 
-<!-- ============ BOOKING ============ -->
-<section class="booking jag-top" id="booking">
-  <div class="burst burst-booking" aria-hidden="true"></div>
-  <img class="booking-cut" src="img/cut-team.webp" alt="La team JAM 2026 au complet" loading="lazy" />
-  <h2 class="booking-title">BOOKE<br />JAM !!!</h2>
-  <p class="booking-text">Asso <b>à but non lucratif</b>&nbsp;: aucun musicien n'empoche un centime, tout sert au matos et à la vie de l'asso. On s'adapte à ton budget, devis sur demande.</p>
-  <a class="cta" href="https://www.instagram.com/jam.essec/" target="_blank" rel="noopener">ÉCRIS-NOUS SUR INSTA ↗</a>
-  <div class="steps">
-    <span class="step s1">1. tu écris</span>
-    <span class="step s2">2. on cale la vibe</span>
-    <span class="step s3">3. on débarque</span>
-    <span class="step s4">4. ça joue !!!</span>
+<section class="booking jag" id="booking">
+  <div class="shard" data-color="yellow" aria-hidden="true"></div>
+  <div class="booking-copy">
+    <h2>Faites<br />jouer JAM</h2>
+    <p>Dites-nous la date, le lieu et l'ambiance. On s'adapte à votre budget&nbsp;: JAM est une association à but non lucratif, tout ce qu'on gagne sert au matériel et à la vie de l'asso.</p>
+    <a class="cta" href="https://www.instagram.com/jam.essec/" target="_blank" rel="noopener">Écrire sur Instagram</a>
   </div>
+  <img class="booking-cut" src="img/cut-duo.webp" alt="Bassiste et guitariste de JAM sur scène" loading="lazy" />
 </section>
+</main>
 
 <footer class="footer">
-  <div class="footer-big">JAM ★ JAM ★ JAM ★ JAM ★ JAM ★ JAM ★ JAM ★ JAM ★</div>
-  <div class="footer-row">
-    <span>© JAM ESSEC — live since 1980</span>
-    <a href="https://www.instagram.com/jam.essec/" target="_blank" rel="noopener">Instagram ↗</a>
-    <a href="#top">Remonter ↑</a>
-  </div>
+  <span>JAM ESSEC</span>
+  <a href="https://www.instagram.com/jam.essec/" target="_blank" rel="noopener">@jam.essec</a>
+  <a href="#top">Haut de page</a>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Draggable.min.js"></script>
-<script src="main.js?v=3"></script>
+<script src="main.js?v=4"></script>
 </body>
 </html>
