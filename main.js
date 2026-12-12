@@ -61,8 +61,15 @@
           el("span", { className: "legend" }, el("b", { textContent: d.titre }), el("span", { textContent: d.date }))));
       return li;
     },
-    concerts: (d) => el("li", {}, el("b", { textContent: d.titre }), el("span", { textContent: d.detail })),
-    ambiances: (d) => el("article", {}, el("span", { className: "frame" }, photo(d)), el("h3", { textContent: d.titre }), el("p", { textContent: d.texte })),
+    lieux: (d) => {
+      const plate = el("div", { className: `plate ${d.fond === "noir" ? "noir" : ""}` },
+        d.logo ? el("img", { src: d.logo, alt: d.titre }) : el("span", { className: "places-name", textContent: d.titre }));
+      if (d.detail) plate.append(el("span", { textContent: d.detail }));
+      const li = el("li", { className: `place ${d.image ? ["large", "haut"].includes(d.format) ? d.format : "" : "logo-only"}` });
+      if (d.image) li.append(el("img", { src: d.image, alt: "", loading: "lazy" }));
+      li.append(plate);
+      return li;
+    },
     scene: (d) => {
       const b = el("button", { type: "button", textContent: d.titre });
       b._d = d;
@@ -71,6 +78,69 @@
     photos: (d) => photo(d, ["large", "grand"].includes(d.format) ? d.format : ""),
   };
   $$("[data-list]").forEach((box) => box.append(...(c[box.dataset.list] || []).map(fill[box.dataset.list])));
+
+  $$("[data-text]").forEach((n) => (n.textContent = c[n.dataset.text] || ""));
+
+  /* ---------- On s'adapte : curseur d'ambiance ---------- */
+  const moods = c.ambiances || [];
+  const fader = $("#fader");
+  if (moods.length) {
+    fader.max = (moods.length - 1) * 100;
+    const pics = moods.map((m) => el("img", { src: m.image, alt: m.alt || "", loading: "lazy" }));
+    $("#adapt-photos").append(...pics);
+    const marks = moods.map((m, i) => {
+      const b = el("button", { type: "button", textContent: m.titre });
+      b.addEventListener("click", () => { fader.value = i * 100; mood(); });
+      return b;
+    });
+    $("#fader-marks").append(...marks);
+    const mood = () => {
+      const i = Math.round(fader.value / 100);
+      $(".fader").style.setProperty("--v", fader.value / fader.max);
+      if (mood.i === i) return;
+      mood.i = i;
+      // les photos s'empilent de gauche à droite, comme des volets
+      pics.forEach((p, n) => { p.classList.toggle("on", n <= i); p.setAttribute("aria-hidden", n !== i); });
+      marks.forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+      fader.setAttribute("aria-valuetext", moods[i].titre);
+      $(".adapt-copy h3").textContent = moods[i].accroche;
+      $(".adapt-copy p").textContent = moods[i].texte;
+    };
+    fader.addEventListener("input", mood);
+    fader.addEventListener("change", () => { fader.value = Math.round(fader.value / 100) * 100; mood(); });
+    // au clavier, une flèche = une ambiance
+    fader.addEventListener("keydown", (e) => {
+      const d = { ArrowRight: 100, ArrowUp: 100, ArrowLeft: -100, ArrowDown: -100 }[e.key];
+      if (d) { e.preventDefault(); fader.value = +fader.value + d; mood(); }
+    });
+    fader.value = Math.min(1, moods.length - 1) * 100;
+    mood();
+  }
+
+  /* ---------- Tarifs ---------- */
+  const T = c.tarifs;
+  if (T) {
+    const euro = (n) => `${n.toLocaleString("fr-FR")} €`;
+    const opt = (name, value, title, price, detail, checked) => {
+      const b = el("b", {}, title);
+      if (price) b.append(el("em", { textContent: price }));
+      const l = el("label", {}, el("input", { type: "radio", name, value, checked }), b);
+      if (detail) l.append(detail);
+      return l;
+    };
+    $("#q-formules").append(...T.formules.map((f, i) => opt("f", i, f.titre, `${euro(f.prixHeure)}/h`, f.detail, !i)));
+    $("#q-heures").append(...[1, 2, 3, 4].map((n) => opt("h", n, `${n} h`, "", "", n === 2)));
+    $("#q-materiel").append(...T.materiel.map((m, i) => opt("m", i, m.titre, m.prix ? `+ ${euro(m.prix)}` : euro(0), m.detail, !i)));
+    const form = $("#quote");
+    const sum = () => {
+      const f = T.formules[form.elements.f.value], h = +form.elements.h.value, m = T.materiel[form.elements.m.value];
+      $("#q-total").textContent = euro(f.prixHeure * h + m.prix);
+      $("#q-detail").textContent = `${h} h à ${euro(f.prixHeure)}${m.prix ? `, plus ${euro(m.prix)} de matériel` : ", matériel sur place"}`;
+    };
+    form.addEventListener("change", sum);
+    form.addEventListener("submit", (e) => e.preventDefault());
+    sum();
+  }
 
   /* ---------- Sur scène ---------- */
   const tv = $("#tv-img");
@@ -129,7 +199,6 @@
 
   gsap.from(".logo", { yPercent: 30, scaleY: 0.3, transformOrigin: "bottom", duration: 0.8, ease: "back.out(1.5)" });
   gsap.from(".hero-cut", { y: 260, duration: 0.9, ease: "back.out(1.2)", delay: 0.15 });
-  gsap.from(".concerts-cut", { x: 160, ease: "none", scrollTrigger: { trigger: ".concerts-cut", start: "top bottom", end: "center center", scrub: 0.5 } });
 
   // les images arrivent après coup : on recale les repères de défilement
   const ro = new ResizeObserver(() => { clearTimeout(ro.t); ro.t = setTimeout(() => ScrollTrigger.refresh(), 150); });

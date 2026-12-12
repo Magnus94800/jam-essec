@@ -1,46 +1,260 @@
 {
-  "accueil": { "image": "img/cut-loop.webp", "alt": "Le groupe JAM au Loop, t-shirt de l'asso en main" },
-  "equipe": { "image": "img/cut-team.webp", "alt": "Toute l'équipe de JAM avec ses instruments" },
-  "concertsImage": { "image": "img/cut-guitar.webp", "alt": "Guitariste de JAM en plein solo" },
-  "contact": { "image": "img/loop-trio.webp", "alt": "Trois musiciens de JAM guitares levées sur la scène du Loop" },
+  "accueil": {
+    "image": "img/cut-loop.webp",
+    "alt": "Le groupe JAM au Loop, t-shirt de l'asso en main"
+  },
+  "equipe": {
+    "image": "img/cut-team.webp",
+    "alt": "Toute l'équipe de JAM avec ses instruments"
+  },
+  "contact": {
+    "image": "img/loop-trio.webp",
+    "alt": "Trois musiciens de JAM guitares levées sur la scène du Loop"
+  },
   "affiches": [
-    { "image": "img/affiche-artys.webp", "titre": "Don't Stop the Arty's", "date": "16 novembre 2026" },
-    { "image": "img/affiche-integrafoys.webp", "titre": "Intégrafoy's", "date": "12 octobre 2026" },
-    { "image": "img/affiche-shamrock.webp", "titre": "Soirée JAM x Sham", "date": "11 septembre 2026" },
-    { "image": "img/affiche-open-stage.webp", "titre": "Soirée Open Stage", "date": "11 septembre 2026" },
-    { "image": "img/affiche-fete-musique.webp", "titre": "Fête de la musique", "date": "21 juin 2026" }
-  ],
-  "concerts": [
-    { "titre": "Le Loop", "detail": "Novembre 2026" },
-    { "titre": "Lutte contre le cancer du sein", "detail": "Octobre 2026" },
-    { "titre": "Nuit de l'ESSEC", "detail": "Plus de 5000 personnes" },
-    { "titre": "Gala de l'École du Louvre", "detail": "Gala" },
-    { "titre": "Ciné Qua Non", "detail": "Festival" },
-    { "titre": "Huawei", "detail": "Cocktail d'entreprise" },
-    { "titre": "EY", "detail": "Soirée d'entreprise" },
-    { "titre": "Paname Brewing Company", "detail": "Bar" }
-  ],
-  "ambiances": [
-    { "image": "img/guitares.webp", "alt": "Deux guitaristes de JAM face à face", "titre": "Pour danser", "texte": "Galas, WEI, bars et soirées. Variété française, rock et pop que tout le monde connaît par cœur." },
-    { "image": "img/sax.webp", "alt": "Saxophoniste de JAM", "titre": "Pour se poser", "texte": "Brunchs, cocktails et soirées d'entreprise. Standards de jazz, soul et bossa nova." }
+    {
+      "image": "img/affiche-artys.webp",
+      "titre": "Don't Stop the Arty's",
+      "date": "16 novembre 2026"
+    },
+    {
+      "image": "img/affiche-integrafoys.webp",
+      "titre": "Intégrafoy's",
+      "date": "12 octobre 2026"
+    },
+    {
+      "image": "img/affiche-shamrock.webp",
+      "titre": "Soirée JAM x Sham",
+      "date": "11 septembre 2026"
+    },
+    {
+      "image": "img/affiche-open-stage.webp",
+      "titre": "Soirée Open Stage",
+      "date": "11 septembre 2026"
+    },
+    {
+      "image": "img/affiche-fete-musique.webp",
+      "titre": "Fête de la musique",
+      "date": "21 juin 2026"
+    }
   ],
   "scene": [
-    { "titre": "Voix", "image": "img/voix.webp", "alt": "Chanteuse de JAM au micro" },
-    { "titre": "Guitare", "image": "img/solo.webp", "alt": "Guitariste de JAM en solo" },
-    { "titre": "Basse", "image": "img/basse.webp", "alt": "Bassiste de JAM" },
-    { "titre": "Batterie", "image": "img/batterie.webp", "alt": "Batteur de JAM" },
-    { "titre": "Piano", "image": "img/piano.webp", "alt": "Pianiste de JAM" },
-    { "titre": "Saxophone", "image": "img/sax.webp", "alt": "Saxophoniste de JAM" }
+    {
+      "titre": "Voix",
+      "image": "img/voix.webp",
+      "alt": "Deux chanteuses de JAM au micro"
+    },
+    {
+      "titre": "Guitare",
+      "image": "img/guitare.webp",
+      "alt": "Guitariste de JAM"
+    },
+    {
+      "titre": "Basse",
+      "image": "img/basse.webp",
+      "alt": "Bassiste de JAM"
+    },
+    {
+      "titre": "Batterie",
+      "image": "img/batterie.webp",
+      "alt": "Batteur de JAM"
+    },
+    {
+      "titre": "Claviers",
+      "image": "img/claviers.webp",
+      "alt": "Claviériste de JAM"
+    },
+    {
+      "titre": "Saxophone",
+      "image": "img/saxophone.webp",
+      "alt": "Saxophoniste de JAM sur une péniche"
+    },
+    {
+      "titre": "Trombone",
+      "image": "img/trombone.webp",
+      "alt": "Tromboniste de JAM"
+    }
   ],
   "photos": [
-    { "image": "img/loop-groupe.webp", "alt": "Le groupe JAM au complet au Loop", "format": "grand" },
-    { "image": "img/oct-guitare.webp", "alt": "Chanteur et guitariste de JAM", "format": "carre" },
-    { "image": "img/batterie.webp", "alt": "Batteur de JAM tout sourire", "format": "carre" },
-    { "image": "img/choeurs.webp", "alt": "Trois chanteuses de JAM au Loop", "format": "large" },
-    { "image": "img/loop-scene.webp", "alt": "Chanteur, batteur et bassiste de JAM au Loop", "format": "large" },
-    { "image": "img/oct-chant.webp", "alt": "Chanteur de JAM sur scène", "format": "carre" },
-    { "image": "img/piano.webp", "alt": "Pianiste de JAM", "format": "carre" },
-    { "image": "img/chant.webp", "alt": "Chanteur de JAM au micro", "format": "large" },
-    { "image": "img/team.webp", "alt": "L'équipe de JAM sur le campus", "format": "large" }
-  ]
+    {
+      "image": "img/galerie-cuivres.webp",
+      "alt": "Saxophone et trompette de JAM sous les lumières rouges",
+      "format": "large"
+    },
+    {
+      "image": "img/oct-guitare.webp",
+      "alt": "Chanteur et guitariste de JAM",
+      "format": "carre"
+    },
+    {
+      "image": "img/oct-batterie.webp",
+      "alt": "Batteur de JAM tout sourire",
+      "format": "carre"
+    },
+    {
+      "image": "img/oct-chant.webp",
+      "alt": "Chanteur de JAM sur scène",
+      "format": "carre"
+    },
+    {
+      "image": "img/oct-piano.webp",
+      "alt": "Pianiste de JAM",
+      "format": "carre"
+    },
+    {
+      "image": "img/choeurs.webp",
+      "alt": "Trois chanteuses de JAM au Loop",
+      "format": "large"
+    },
+    {
+      "image": "img/galerie-fresque.webp",
+      "alt": "JAM devant une fresque rouge",
+      "format": "large"
+    },
+    {
+      "image": "img/galerie-duo.webp",
+      "alt": "Duo de chanteuses de JAM dans un bar",
+      "format": "large"
+    },
+    {
+      "image": "img/loop-scene.webp",
+      "alt": "Chanteur, batteur et bassiste de JAM au Loop",
+      "format": "large"
+    },
+    {
+      "image": "img/galerie-campus.webp",
+      "alt": "JAM en concert sur le campus de l'ESSEC",
+      "format": "large"
+    }
+  ],
+  "tarifsImage": {
+    "image": "img/cut-guitar.webp",
+    "alt": "Guitariste de JAM en plein solo"
+  },
+  "lieux": [
+    {
+      "titre": "Nuit de l'ESSEC",
+      "detail": "Nuit de l'ESSEC, plus de 5000 personnes",
+      "logo": "img/logos/essec.svg",
+      "fond": "blanc",
+      "image": "img/lieu-nuit.webp",
+      "format": "haut"
+    },
+    {
+      "titre": "HEC",
+      "detail": "Concert au Loop",
+      "logo": "img/logos/hec.png",
+      "fond": "noir",
+      "image": "img/lieu-hec.webp",
+      "format": "large"
+    },
+    {
+      "titre": "InterContinental",
+      "logo": "img/logos/intercontinental.svg",
+      "fond": "blanc",
+      "format": "carre"
+    },
+    {
+      "titre": "O'Sullivans",
+      "detail": "Bastille",
+      "logo": "img/logos/osullivans.png",
+      "fond": "blanc",
+      "format": "carre"
+    },
+    {
+      "titre": "EY",
+      "detail": "Soirée ESSEC",
+      "logo": "img/logos/ey.png",
+      "fond": "noir",
+      "image": "img/lieu-ey.webp",
+      "format": "large"
+    },
+    {
+      "titre": "Huawei",
+      "detail": "Cocktail de fin d'année",
+      "logo": "img/logos/huawei.png",
+      "fond": "blanc",
+      "image": "img/lieu-huawei.webp",
+      "format": "carre"
+    },
+    {
+      "titre": "Déclic Café",
+      "detail": "Fête de la musique",
+      "fond": "noir",
+      "image": "img/lieu-declic.webp",
+      "format": "carre"
+    },
+    {
+      "titre": "Paname Brewing Company",
+      "detail": "Lancement de Nocturne App",
+      "logo": "img/logos/paname.png",
+      "fond": "noir",
+      "image": "img/lieu-paname.webp",
+      "format": "large"
+    }
+  ],
+  "aussi": "Et aussi le Gala de l'ESSEC, le Gala de l'École du Louvre, le festival Ciné Qua Non, le Tennessee, le Cavern et toutes les soirées du Foy's.",
+  "ambiances": [
+    {
+      "titre": "Brunch",
+      "image": "img/ambiance-peniche.webp",
+      "alt": "Batteur de JAM lors d'un brunch sur une péniche",
+      "accroche": "Doucement le matin",
+      "texte": "Une péniche, du soleil, de la bossa nova. On joue juste assez fort pour que tout le monde puisse se parler."
+    },
+    {
+      "titre": "Cocktail",
+      "image": "img/ambiance-cocktail.webp",
+      "alt": "Chanteuse et guitariste de JAM lors d'une soirée chez EY",
+      "accroche": "Chemise repassée",
+      "texte": "Standards de jazz et de soul en petit comité, pour les soirées d'entreprise et les réceptions."
+    },
+    {
+      "titre": "Gala",
+      "image": "img/ambiance-gala.webp",
+      "alt": "JAM en tenue de soirée au Gala de l'ESSEC",
+      "accroche": "Costume et guitare",
+      "texte": "On commence en fond sonore pendant le dîner, on finit avec toute la salle debout."
+    },
+    {
+      "titre": "Bar",
+      "image": "img/ambiance-bar.webp",
+      "alt": "Saxophoniste et chanteuses de JAM dans un bar",
+      "accroche": "Serrés au comptoir",
+      "texte": "Rock, pop et variété à deux mètres du public. Les refrains, c'est vous qui les chantez."
+    },
+    {
+      "titre": "Soirée",
+      "image": "img/ambiance-soiree.webp",
+      "alt": "Public bras levés pendant un concert de JAM",
+      "accroche": "Plus personne n'est assis",
+      "texte": "WEI, soirées étudiantes, festivals : uniquement des morceaux que tout le monde connaît par cœur."
+    }
+  ],
+  "tarifs": {
+    "formules": [
+      {
+        "titre": "Festif",
+        "detail": "Bars, soirées, WEI",
+        "prixHeure": 120
+      },
+      {
+        "titre": "Formel",
+        "detail": "Entreprises, réceptions",
+        "prixHeure": 200
+      }
+    ],
+    "materiel": [
+      {
+        "titre": "Déjà sur place",
+        "detail": "Vous avez tout le matériel",
+        "prix": 0
+      },
+      {
+        "titre": "On l'apporte",
+        "detail": "Transport compris",
+        "prix": 200
+      }
+    ]
+  }
 }

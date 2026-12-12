@@ -17,7 +17,10 @@ puis ouvrir http://localhost:8000
 Photos, affiches et listes de concerts sont dans `content.json`. Pour ajouter une affiche :
 déposer l'image dans `img/`, puis ajouter une ligne en haut de la liste `affiches`.
 
-- `accueil`, `equipe`, `concertsImage` : images détourées (PNG ou WebP transparent, contour blanc inclus)
+- `accueil`, `equipe`, `tarifsImage` : images détourées (WebP transparent, contour blanc inclus)
+- `lieux` : `logo` (facultatif), `fond` de la plaque (`blanc` ou `noir`), `format` (`carre`, `large`, `haut`)
+- `ambiances` : les crans du curseur, du plus calme au plus festif
+- `tarifs` : prix repris de la plaquette 2024-2025, à confirmer par le bureau
 - `contact` : grande photo du bas de page
 - `photos` : `format` vaut `carre`, `large` ou `grand`
 - **Textes fixes** : `index.html`
