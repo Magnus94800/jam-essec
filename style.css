@@ -91,7 +91,7 @@ html:not(.motion) .posters { overflow-x: auto; max-width: 100vw; }
 
 /* en live : le mot LIVE, chaque lettre est une fenêtre sur un concert.
    Une lettre ouverte (souris ou son) redevient un grand rectangle : mêmes points, déplacés. */
-.live { background: var(--yellow); color: var(--black); height: var(--s); min-height: 520px; padding: 2.2vw var(--pad) 1.6vw; display: flex; flex-direction: column; gap: 1.4vw; overflow: hidden; }
+.live { background: var(--white); color: var(--black); height: var(--s); min-height: 520px; padding: 2.2vw var(--pad) 1.6vw; display: flex; flex-direction: column; gap: 1.4vw; overflow: hidden; }
 .lu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .live-suite { display: flex; align-items: center; gap: 2vw; white-space: nowrap; font-stretch: 62%; font-weight: 900; text-transform: uppercase; line-height: .82; letter-spacing: -.012em; font-size: min(7.2vw, calc(var(--s) * .16)); }
 .live-suite::before, .live-suite::after { content: ""; flex: 1; height: .2em; background: currentColor; }
@@ -115,9 +115,16 @@ html:not(.motion) .posters { overflow-x: auto; max-width: 100vw; }
 .strip-sound { left: 50%; translate: -50% 0; }
 .strip-next { right: .9rem; visibility: hidden; }
 /* lettre fermée : le signe du son suffit ; ouverte : les boutons complets, à gauche et à droite */
-.strip:not(.on, :hover, :has(:focus-visible)) .strip-sound span:last-child { display: none; }
-.strip:is(.on, :hover, :has(:focus-visible)) .strip-sound { left: .9rem; translate: none; }
-.strip:is(.on, :hover, :has(:focus-visible)) .strip-next { visibility: visible; }
+.strip-sound span:last-child { display: none; }
+.strip:is(.on, :has(:focus-visible)) .strip-sound { left: .9rem; translate: none; }
+.strip:is(.on, :has(:focus-visible)) .strip-sound span:last-child { display: block; }
+.strip:is(.on, :has(:focus-visible)) .strip-next { visibility: visible; }
+/* à la souris seulement : sur un téléphone, le survol reste collé après un toucher */
+@media (hover: hover) {
+  .strip:hover .strip-sound { left: .9rem; translate: none; }
+  .strip:hover .strip-sound span:last-child { display: block; }
+  .strip:hover .strip-next { visibility: visible; }
+}
 @media (hover: hover) { .strip:not(.on) .strip-play:hover .strip-sound, .strip-next:hover { background: var(--yellow); } }
 .strip.on .strip-sound { background: var(--red); color: #fff; }
 /* petit égaliseur : il bat quand le son est ouvert */
