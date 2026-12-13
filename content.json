@@ -76,9 +76,10 @@
     "accueil2": "ESSEC",
     "affiches": "À l'affiche",
     "photos": "En images",
-    "live": "En live depuis 1980",
+    "liveSuite": "depuis 1980",
     "ecouter": "Écouter",
     "couper": "Couper le son",
+    "suivante": "Suivante",
     "musiciens": "Un effectif complet…",
     "ambiances": "…pour s'adapter à tous les événements",
     "lieux": "Ils ont récemment fait appel à JAM :",
@@ -402,7 +403,7 @@
       "video": "video/dore.mp4",
       "image": "video/dore.webp",
       "alt": "chanteuse, trompettiste et guitariste en concert",
-      "cadrage": "50% 58%"
+      "cadrage": "72% 58%"
     },
     {
       "video": "video/fete.mp4",

@@ -14,7 +14,7 @@ Tout se fait dans l'espace admin, sans toucher au code : textes, photos, vidéos
 3. Cliquer sur **Publier**. Le site public est à jour environ une minute plus tard.
 
 En cas d'erreur : **Annuler**, ou **Anciennes versions** pour retrouver tout ce qui a déjà été publié.
-Pour ajouter une vidéo, utiliser Chrome sur un ordinateur.
+Pour ajouter une vidéo, utiliser Chrome sur un ordinateur. Il n'y a pas de maximum : les quatre premières remplissent les lettres L, I, V, E, les suivantes les remplacent à tour de rôle.
 
 ## Donner ou retirer l'accès
 

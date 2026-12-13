@@ -78,7 +78,7 @@
     s.style.background = v(r.fond);
     s.style.color = v(dark ? "blanc" : "noir");
     // rubriques claires d'origine : noir et blanc s'inversent sur un fond sombre
-    if (dark && ["live", "tarifs", "contact"].includes(r.id)) {
+    if (dark && ["tarifs", "contact"].includes(r.id)) {
       s.style.setProperty("--black", v("blanc"));
       s.style.setProperty("--white", v("noir"));
       s.style.setProperty("--prix", v("rouge"));
@@ -144,7 +144,6 @@
       d.logo ? el("img", { src: file(d.logo), alt: d.titre }) : el("span", { textContent: d.titre })),
     lieuxFond: (d) => img(d),
     ambiances: (d) => el("figure", { className: "room" }, zoomable(img(d)), el("figcaption", { textContent: fr(d.titre) })),
-    live: strip,
     instruments: (d) => el("li", { className: "duo nb" }, img(d), el("span", { textContent: d.titre })),
     contactListe: (d) => el("li", { textContent: d.texte }),
     liens: (d) => {
@@ -163,19 +162,36 @@
       return f;
     },
   };
-  /* Vidéo de concert : muette par défaut, le clic ouvre ou coupe le son */
-  function strip(d) {
-    const v = el("video", { muted: true, loop: true, playsInline: true, preload: "none", poster: file(d.image) });
-    v.setAttribute("muted", ""); // Safari lit l'attribut pour autoriser la lecture automatique
-    v.dataset.src = file(d.video);
-    if (d.cadrage) v.style.objectPosition = d.cadrage;
+  /* En live : quatre lettres, autant de vidéos qu'on veut.
+     La lettre 1 montre les vidéos 1, 5, 9… la lettre 2 les vidéos 2, 6, 10… et ainsi de suite. */
+  function letter(i, all) {
     const T = c.textes || {}, listen = T.ecouter || "Écouter", mute = T.couper || "Couper le son";
+    const pool = all.map((d, k) => k).filter((k) => k % 4 === i);
+    if (!pool.length) pool.push(i % all.length); // moins de quatre vidéos : une lettre en reprend une
+    const v = el("video", { muted: true, loop: true, playsInline: true, preload: "none" });
+    v.setAttribute("muted", ""); // Safari lit l'attribut pour autoriser la lecture automatique
     const label = el("span", { textContent: listen });
-    const b = el("button", { type: "button" }, v, el("span", { className: "strip-sound" },
+    const b = el("button", { type: "button", className: "strip-play" }, v, el("span", { className: "strip-sound" },
       el("span", { className: "eq" }, el("i"), el("i"), el("i")), label));
-    b.setAttribute("aria-label", `Écouter JAM : ${d.alt || "concert"}`);
     b.setAttribute("aria-pressed", "false");
     const li = el("li", { className: "strip" }, b);
+    let at = 0;
+    li.show = (n) => {
+      at = n % pool.length;
+      const d = all[pool[at]];
+      li.dataset.edit = `live.${pool[at]}`;
+      v.pause();
+      v.removeAttribute("src");
+      v.poster = file(d.image);
+      v.style.objectPosition = d.cadrage || "";
+      v.dataset.src = file(d.video);
+      v.load();
+      li.seen = false;
+      b.setAttribute("aria-label", `Écouter JAM : ${d.alt || "concert"}`);
+    };
+    li.next = () => li.show(at + 1);
+    li.many = pool.length > 1;
+    li.warm = () => { if (li.many) new Image().src = file(all[pool[(at + 1) % pool.length]].image); }; // l'image suivante est déjà là au moment de changer
     li.sound = (on) => {
       v.muted = !on;
       li.classList.toggle("on", on);
@@ -183,17 +199,25 @@
       label.textContent = on ? mute : listen;
       li.parentNode.classList.toggle("play", !!$(".strip.on"));
     };
+    li.start = () => {
+      if (!v.getAttribute("src")) { v.preload = "auto"; v.src = v.dataset.src; }
+      li.seen = true;
+      li.warm();
+      return v.play();
+    };
     b.addEventListener("click", () => {
       const on = v.muted || v.paused;
       $$(".strip").forEach((s) => s !== li && s.sound(false));
       li.sound(on);
       if (!on) return;
-      if (!v.src) v.src = v.dataset.src;
-      v.currentTime = 0; // on écoute depuis le début
-      v.play().catch(() => li.sound(false));
+      if (v.getAttribute("src")) v.currentTime = 0; // on écoute depuis le début
+      li.start().catch(() => li.sound(false));
     });
+    if (li.many) li.append(el("button", { type: "button", className: "strip-next", textContent: T.suivante || "Suivante", onclick: () => { li.next(); li.start().catch(() => {}); } }));
+    li.show(0);
     return li;
   }
+  if ($("#strips") && c.live?.length) $("#strips").append(...[0, 1, 2, 3].map((i) => letter(i, c.live)));
   function zoomable(node, cls = "") {
     const b = el("button", { type: "button", className: cls }, node);
     b.addEventListener("click", () => {
@@ -266,48 +290,43 @@
     sum();
   }
 
-  /* Vidéos : une seule tourne à la fois, pour rester fluide.
-     Grand écran : celle que la souris survole, sinon chacune son tour. Téléphone : celle qui est au centre. */
+  /* Vidéos : une seule tourne à la fois, pour rester fluide. Celle que la souris survole, sinon chaque lettre à son tour. */
   const strips = $$(".strip");
   if (strips.length) {
     const auto = !matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData;
-    const wide = matchMedia("(min-aspect-ratio: 1/1)");
     const vid = (s) => $("video", s);
-    const load = (v) => { if (!v.src) { v.preload = "auto"; v.src = v.dataset.src; } };
-    let seen = false, over = false, now = 0, timer;
+    let seen = false, over = false, now = 0, timer, soon;
     const play = (i) => {
       now = i;
       strips.forEach((s, j) => j !== i && !s.classList.contains("on") && vid(s).pause());
-      if (!auto || !seen) return;
-      load(vid(strips[i]));
-      vid(strips[i]).play().catch(() => {}); // lecture refusée (économie d'énergie) : l'image reste, le clic marche
+      if (auto && seen) strips[i].start().catch(() => {}); // lecture refusée (économie d'énergie) : l'image reste, le clic marche
     };
     const turn = () => {
       clearInterval(timer);
+      clearTimeout(soon);
       if (!seen || !auto) return;
       timer = setInterval(() => {
-        if (!wide.matches || over || $(".strip.on") || document.hidden) return;
+        if (over || $(".strip.on") || document.hidden) return;
+        const s = strips[(now + 1) % strips.length];
+        if (s.many && s.seen) s.next(); // déjà montrée : la lettre passe au concert suivant
         play((now + 1) % strips.length);
-        setTimeout(() => seen && load(vid(strips[(now + 1) % strips.length])), 2500); // la suivante se prépare
+        soon = setTimeout(() => { // la lettre d'après se prépare
+          const n = strips[(now + 1) % strips.length], v = vid(n);
+          if (seen && !(n.many && n.seen) && !v.getAttribute("src")) { v.preload = "auto"; v.src = v.dataset.src; }
+        }, 2500);
       }, 6000);
     };
     strips.forEach((s, i) => {
       s.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { over = true; play(i); } });
       s.addEventListener("pointerleave", () => { over = false; });
-      s.addEventListener("click", () => { if (s.classList.contains("on")) play(i); else if (over) play(i); });
+      s.addEventListener("click", () => { if (s.classList.contains("on") || over) play(i); });
     });
-    new IntersectionObserver(([e]) => {
-      seen = e.isIntersecting;
+    new IntersectionObserver((list) => {
+      seen = list.at(-1).isIntersecting; // plusieurs signaux d'un coup : seul le dernier est vrai
       if (seen) play(now);
       else strips.forEach((s) => { vid(s).pause(); s.sound(false); });
       turn();
     }, { threshold: 0.3 }).observe($(".strips"));
-    const swipe = new IntersectionObserver((list) => list.forEach((e) => {
-      if (wide.matches) return;
-      if (e.isIntersecting) play(strips.indexOf(e.target));
-      else if (e.target.classList.contains("on")) { e.target.sound(false); vid(e.target).pause(); }
-    }), { root: $(".strips"), threshold: 0.7 });
-    strips.forEach((s) => swipe.observe(s));
   }
 
   /* Liens du menu : glissement doux, seulement au clic */

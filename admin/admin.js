@@ -1,6 +1,6 @@
 import * as G from "./github.js";
 import * as M from "./media.js";
-import { PAGES, RUBRIQUES, LIBRE, FONDS } from "./schema.js";
+import { PAGES, RUBRIQUES, LIBRE, FONDS } from "./schema.js?v=2";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -273,7 +273,8 @@ function liste(l, o) {
   const ajouter = (x) => changer(() => { if (!lire(o(), l.cle)) ecrire(o(), l.cle, []); a().push(x); });
   const fin = () => { S.element = `${l.cle}.${a().length - 1}`; panneau(); $(`[data-element="${S.element}"]`)?.scrollIntoView({ block: "center" }); };
   let pied;
-  if (l.video) pied = el("div", { className: "boutons" }, choisir("Ajouter une vidéo", "video/*", (f) => monter(f[0], true, (v) => { ajouter({ ...l.vide, ...v }); fin(); }), false, "fort"));
+  if (l.video) pied = el("div", { className: "boutons" }, choisir("Ajouter une vidéo", "video/*", (f) => monter(f[0], true, (v) => { ajouter({ ...l.vide, ...v }); fin(); }), false, "fort"),
+    bouton("Médiathèque", () => mediatheque("video", (p) => { ajouter({ ...l.vide, video: p.replace(/\.(webp|jpg)$/, ".mp4"), image: p }); fin(); })));
   else if (l.image && !l.logo) {
     const recevoir = (f) => images(f, {}, (r) => { r.forEach((m) => ajouter({ ...l.vide, image: m.chemin, ...(l.taille && { taille: m.taille }) })); fin(); });
     pied = el("div", { className: "depot" }, el("div", { className: "boutons", style: "justify-content:center" }, choisir(`Ajouter ${l.un}`, "image/*", recevoir, true, "fort"),
@@ -320,7 +321,7 @@ function champ(c, o, prefixe = "") {
         ...cibles.map(([v, n]) => el("option", { value: v, textContent: n, selected: v === val })), el("option", { value: "?", textContent: "Une autre adresse", selected: !!ailleurs })),
         ailleurs && el("input", { value: val, aria: { label: "Adresse" }, oninput: (e) => poser(e.target.value.trim()) }));
     }
-    case "video": return groupe(...champVideo(o, c.vertical));
+    case "video": return groupe(...champVideo(o, c.vertical, c.cadrage));
     case "media": return groupe(...(o().video ? champVideo(o, false) : champImage({ ...c, cle: "image", direct: true }, o)));
     case "image": return groupe(...champImage(c, o));
   }
@@ -341,29 +342,31 @@ function champImage(c, o) {
   };
   const n = [];
   if (src) {
-    const im = el("img", { src: fichier(src), alt: "" }), cadre = el("div", { className: "visuel" + (c.cadrage ? " cible" : "") }, im);
-    if (c.cadrage) {
-      const pt = el("span", { className: "point" }), place = () => { const [x, y] = (porteur().cadrage || "50% 50%").split(" "); pt.style.left = x; pt.style.top = y; };
-      place(); cadre.append(pt);
-      cadre.onclick = (e) => {
-        const b = im.getBoundingClientRect(), q = (a, d) => `${Math.round(Math.min(1, Math.max(0, a / d)) * 100)}%`;
-        changer(() => { porteur().cadrage = `${q(e.clientX - b.left, b.width)} ${q(e.clientY - b.top, b.height)}`; }, "saisie");
-        place();
-      };
-    }
-    n.push(cadre);
-    if (c.cadrage) n.push(el("small", { textContent: "Clique sur ce qui doit toujours rester visible, un visage par exemple." }));
+    n.push(...apercuImage(src, porteur, c.cadrage));
   }
   n.push(el("div", { className: "boutons" }, choisir(src ? "Remplacer" : "Choisir une image", "image/*", (f) => images(f, c, ([m]) => mettre(m.chemin, m.taille))),
     bouton("Médiathèque", () => mediatheque("img", (p) => mettre(p))), c.facultatif && src && bouton("Retirer", () => { changer(() => ecrire(o(), c.cle, undefined)); panneau(); }, "danger")));
   if (objet && !c.sansAlt) n.push(champ({ type: "texte", cle: "alt", nom: "Ce qu'on voit sur l'image", aide: "Pour Google et les personnes malvoyantes. N'apparaît pas sur le site." }, () => lire(o(), c.cle), `${c.cle}.`));
   return n;
 }
-function champVideo(o, vertical) {
+/* Image avec, si besoin, le point à garder visible */
+function apercuImage(src, porteur, cadrage) {
+  const im = el("img", { src: fichier(src), alt: "" }), cadre = el("div", { className: "visuel" + (cadrage ? " cible" : "") }, im);
+  if (!cadrage) return [cadre];
+  const pt = el("span", { className: "point" }), place = () => { const [x, y] = (porteur().cadrage || "50% 50%").split(" "); pt.style.left = x; pt.style.top = y; };
+  place(); cadre.append(pt);
+  cadre.onclick = (e) => {
+    const b = im.getBoundingClientRect(), q = (a, d) => `${Math.round(Math.min(1, Math.max(0, a / d)) * 100)}%`;
+    changer(() => { porteur().cadrage = `${q(e.clientX - b.left, b.width)} ${q(e.clientY - b.top, b.height)}`; }, "saisie");
+    place();
+  };
+  return [cadre, el("small", { textContent: "Clique sur ce qui doit toujours rester visible, un visage par exemple." })];
+}
+function champVideo(o, vertical, cadrage) {
   const x = o(), mettre = (v) => { changer(() => { Object.assign(o(), v); delete o().cadrage; }); panneau(); };
   return [x.video && el("div", { className: "visuel" }, el("video", { src: fichier(x.video), poster: fichier(x.image || ""), controls: true, playsInline: true, preload: "none" })),
     el("div", { className: "boutons" }, choisir("Remplacer", "video/*", (f) => monter(f[0], vertical, mettre)),
-      bouton("Médiathèque", () => mediatheque("video", (p) => mettre({ video: p.replace(/\.(webp|jpg)$/, ".mp4"), image: p }))))].filter(Boolean);
+      bouton("Médiathèque", () => mediatheque("video", (p) => mettre({ video: p.replace(/\.(webp|jpg)$/, ".mp4"), image: p })))), ...(cadrage && x.image ? apercuImage(x.image, o, true) : [])].filter(Boolean);
 }
 function choisir(nom, accept, f, multiple = false, classe = "") {
   const i = el("input", { type: "file", accept, multiple, hidden: true, onchange: () => { if (i.files.length) f([...i.files]); i.value = ""; } });
