@@ -283,24 +283,24 @@
   ],
   "live": [
     {
-      "video": "video/campus.mp4",
-      "image": "video/campus.webp",
-      "alt": "saxophone et chant sur scène"
+      "video": "video/cuivres.mp4",
+      "image": "video/cuivres.webp",
+      "alt": "saxophone, trombone et chant au milieu du public"
     },
     {
-      "video": "video/soiree.mp4",
-      "image": "video/soiree.webp",
-      "alt": "deux chanteuses en robe de soirée au gala"
+      "video": "video/rouge.mp4",
+      "image": "video/rouge.webp",
+      "alt": "chanteuse et guitariste sur scène"
     },
     {
-      "video": "video/projecteurs.mp4",
-      "image": "video/projecteurs.webp",
-      "alt": "chanteuse et groupe sous les projecteurs"
+      "video": "video/bras.mp4",
+      "image": "video/bras.webp",
+      "alt": "musiciens bras levés devant la salle du gala"
     },
     {
-      "video": "video/cocktail.mp4",
-      "image": "video/cocktail.webp",
-      "alt": "duo de chanteuses en entreprise"
+      "video": "video/braise.mp4",
+      "image": "video/braise.webp",
+      "alt": "guitare et basse sous les lumières rouges"
     },
     {
       "video": "video/fete.mp4",
