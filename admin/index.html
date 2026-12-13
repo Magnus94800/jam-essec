@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin, JAM ESSEC</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="../img/icone.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css?v=1" />
+</head>
+<body>
+<header class="top">
+  <strong>Admin JAM</strong>
+  <p id="etat" role="status"></p>
+  <div class="top-actions">
+    <button type="button" id="annuler" title="Annuler la dernière modification">Annuler</button>
+    <button type="button" id="voir" class="mobile">Aperçu</button>
+    <button type="button" id="publier" class="fort">Publier</button>
+  </div>
+</header>
+<div class="corps">
+  <main id="panneau" tabindex="-1"></main>
+  <section class="apercu" aria-label="Aperçu du site">
+    <div class="apercu-barre">
+      <div class="bascule" role="group" aria-label="Taille de l'aperçu">
+        <button type="button" data-ecran="ordi" aria-pressed="true">Ordinateur</button>
+        <button type="button" data-ecran="tel" aria-pressed="false">Téléphone</button>
+      </div>
+      <label class="case"><input type="checkbox" id="clic" checked /> Cliquer sur le site pour modifier</label>
+    </div>
+    <div class="cadre" id="cadre"></div>
+  </section>
+</div>
+<dialog id="boite"></dialog>
+<script type="module" src="admin.js?v=1"></script>
+</body>
+</html>

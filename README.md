@@ -1,40 +1,40 @@
-# JAM ESSEC — site vitrine
+# JAM ESSEC, site vitrine
 
-Site de **JAM**, l'association des musiciens de l'ESSEC (live since 1980).
+Site de **JAM**, l'association des musiciens de l'ESSEC.
 
-Site statique (HTML / CSS / JS), sans build. GSAP est chargé depuis un CDN pour les animations.
+- Site public : https://magnus94800.github.io/jam-essec/
+- Espace admin : https://magnus94800.github.io/jam-essec/admin/
 
-## Lancer en local
+## Modifier le site
+
+Tout se fait dans l'espace admin, sans toucher au code : textes, photos, vidéos, couleurs, ordre des rubriques, nouvelles rubriques.
+
+1. Ouvrir l'espace admin et entrer la clé d'accès, ou ouvrir le lien d'accès reçu en privé. Le navigateur s'en souvient.
+2. Cliquer sur un élément du site, à droite. Ses réglages s'ouvrent à gauche.
+3. Cliquer sur **Publier**. Le site public est à jour environ une minute plus tard.
+
+En cas d'erreur : **Annuler**, ou **Anciennes versions** pour retrouver tout ce qui a déjà été publié.
+Pour ajouter une vidéo, utiliser Chrome sur un ordinateur.
+
+## Donner ou retirer l'accès
+
+L'accès repose sur une clé GitHub limitée à ce projet, avec le seul droit « Contents : Read and write ». L'espace admin explique comment la créer.
+
+- Donner l'accès : Accès, puis « Copier le lien d'accès », et l'envoyer en privé.
+- Retirer l'accès à tout le monde, en fin de mandat par exemple : supprimer la clé sur https://github.com/settings/personal-access-tokens, puis en créer une nouvelle.
+
+Ne jamais écrire la clé dans ce projet : il est public.
+
+## Pour les développeurs
+
+Site statique (HTML, CSS, JavaScript), sans build, hébergé par GitHub Pages (branche `main`, dossier racine).
 
 ```bash
 python3 -m http.server 8000
 ```
 
-puis ouvrir http://localhost:8000
-
-## Modifier le contenu
-
-Photos, affiches et listes de concerts sont dans `content.json`. Pour ajouter une affiche :
-déposer l'image dans `img/`, puis ajouter une ligne en haut de la liste `affiches`.
-
-- `live` : vidéos de concert verticales (MP4 H.264 576×1024, 8 à 15 s, 3 Mo au plus) avec leur image d'attente
-- `accueil` : images détourées (WebP transparent, contour blanc inclus)
-- `affiches` : `image` et `titre` (le titre n'est pas affiché, il sert aux lecteurs d'écran)
-- `lieux` : les logos, passés en blanc automatiquement (`couleur: true` garde les couleurs) ; sans `logo`, le nom s'affiche
-- `lieuxFond` : les deux photos en fond des logos
-- `ambiances` : les quatre photos d'événements (format 3/2)
-- `instruments` : `cadrage` règle la partie visible de la photo (`"40% 50%"`)
-- `tarifs` : prix repris de la plaquette 2024-2025, à confirmer par le bureau
-- `contact` : grande photo du bas de page
-- `photos` : `format` vaut `carre` ou `large`, `filtre` vaut `rouge`, `jaune`, `nb`, `vif` ou rien
-- **Textes fixes** : `index.html`
-- **Couleurs** : noir, blanc, rouge, jaune, en haut de `style.css`
-- **Animations** : `main.js`
-
-## Mise en ligne
-
-Hébergé avec GitHub Pages (branche `main`, dossier racine).
-
-`mentions-legales.html` : à compléter avec le nom de la personne qui préside l'association, l'adresse du siège et le numéro RNA.
-
-`taille` (affiches, accueil) : largeur et hauteur de l'image en pixels, pour que la page ne bouge pas pendant le chargement. Images : 1 100 px de large au plus.
+- `content.json` : tout le contenu
+- `index.html`, `main.js`, `style.css` : le site ; `data-text` et `data-list` relient la page à `content.json`
+- `admin/schema.js` : la liste de ce qui est modifiable ; `admin/admin.js` : l'interface ; `admin/media.js` : allègement des photos et vidéos ; `admin/github.js` : publication
+- `lib/` : GSAP 3.12.5 ; `admin/mediabunny.min.mjs` : Mediabunny 1.66.7 (licence MPL-2.0)
+- À chaque changement de `style.css` ou `main.js`, augmenter le numéro `?v=` dans les pages HTML

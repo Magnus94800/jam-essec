@@ -16,6 +16,7 @@ body { background: var(--black); color: var(--black); font-family: Archivo, "Hel
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
+[hidden] { display: none !important; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
 ::selection { background: var(--yellow); color: var(--black); }
@@ -27,7 +28,7 @@ section { position: relative; padding: var(--gap) var(--pad); }
 /* Filtres : l'image en niveaux de gris multiplie une couleur franche */
 .duo { position: relative; display: block; overflow: hidden; isolation: isolate; background: #222; }
 .duo img { width: 100%; height: 100%; object-fit: cover; }
-.duo.rouge { background: #ff2412; }
+.duo.rouge { background: var(--red-photo, #ff2412); }
 .duo.jaune { background: var(--yellow); }
 .duo.rouge img, .duo.jaune img { filter: grayscale(1) brightness(1.7) contrast(1.15); mix-blend-mode: multiply; }
 .duo.rouge img { filter: grayscale(1) brightness(2.3) contrast(1.15); }
@@ -50,10 +51,10 @@ section { position: relative; padding: var(--gap) var(--pad); }
 
 /* accueil */
 main { padding-top: var(--nav); }
-.hero { background: var(--red); height: max(var(--s), 540px); padding: 0; overflow: hidden; }
+.hero { background: var(--red); color: var(--white); height: max(var(--s), 540px); padding: 0; overflow: hidden; }
 .shard, .shard svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .shard svg { overflow: visible; }
-.logo { position: absolute; inset: .6rem 0 auto; display: flex; justify-content: center; font-stretch: 125%; font-weight: 900; font-size: min(35.5vw, 74svh); line-height: .95; letter-spacing: -.045em; color: var(--white); }
+.logo { position: absolute; inset: .6rem 0 auto; display: flex; justify-content: center; font-stretch: 125%; font-weight: 900; font-size: min(35.5vw, 74svh); line-height: .95; letter-spacing: -.045em; }
 .logo-essec { display: none; }
 .hero-cut { position: absolute; z-index: 2; left: 50%; translate: -50% 0; bottom: -2px; width: min(74vw, 98svh); max-width: none; transform-origin: 50% 100%; }
 .sticker { filter: drop-shadow(10px 10px 0 var(--black)); }
@@ -91,9 +92,14 @@ html:not(.motion) .posters { overflow-x: auto; max-width: 100vw; }
 /* en live : un mur de vidéos verticales ; on clique pour entendre */
 .live { background: var(--yellow); height: var(--s); min-height: 520px; padding: 0; display: flex; flex-direction: column; overflow: hidden; }
 .live .title { padding: .14em var(--pad) .1em; font-size: min(12.4vw, calc(var(--s) * .3)); white-space: nowrap; text-align: center; }
-.strips { flex: 1; min-height: 0; display: flex; gap: 6px; }
+.strips { flex: 1; min-height: 0; display: flex; gap: 6px; contain: layout paint; }
 .strip { flex: 1 1 0; min-width: 0; transition: flex-grow .5s cubic-bezier(.2, .8, .2, 1); }
-.strip.on { flex-grow: 1.5; }
+.strip.on { flex-grow: 1.7; }
+/* la souris élargit la vidéo qu'elle survole */
+@media (hover: hover) and (min-aspect-ratio: 1/1) {
+  .strip:hover { flex-grow: 1.7; }
+  .strips:hover .strip.on:not(:hover) { flex-grow: 1; }
+}
 .strip video { transition: opacity .3s; }
 /* une vidéo a le son : les autres s'effacent */
 .strips.play .strip:not(.on) video { opacity: .4; }
@@ -114,7 +120,7 @@ html:not(.motion) .posters { overflow-x: auto; max-width: 100vw; }
 
 /* ils ont fait appel à nous */
 .clients { background: var(--black); color: var(--white); overflow: hidden; }
-.clients-bg { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; background: var(--red); }
+.clients-bg { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--red); }
 .clients-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.15) brightness(.5); mix-blend-mode: multiply; }
 .clients > :not(.clients-bg) { position: relative; }
 .clients .title { max-width: 11em; font-size: clamp(3rem, 7.6vw, 8.6rem); }
@@ -152,7 +158,7 @@ html:not(.motion) .posters { overflow-x: auto; max-width: 100vw; }
 
 /* en mouvement : les musiciens forment un manège qui tourne au défilement */
 .motion .band { padding: 0; }
-.motion .stage { --w: min(31vw, calc(var(--s) * .41)); --r: calc(var(--w) * 2.05); perspective: 1500px; color: var(--fg, var(--white)); }
+.motion .stage { --w: min(31vw, calc(var(--s) * .41)); --r: calc(var(--w) * 2.05 * var(--k, 1)); perspective: 1500px; color: var(--fg, var(--white)); }
 .motion .stage .title { position: absolute; top: 3.5svh; left: 0; right: 0; text-align: center; font-size: min(9.6vw, calc(var(--s) * .16)); }
 .motion .slices { display: block; position: absolute; left: 50%; top: 52.5%; width: 0; height: 0; margin: 0; transform-style: preserve-3d; transform: translateZ(calc(var(--r) * -1)) rotateX(-4deg); }
 .motion .slices li, .motion .slices li:nth-child(n) { position: absolute; width: var(--w); aspect-ratio: 4/5; left: calc(var(--w) / -2); top: calc(var(--w) * -.625); transform: rotateY(calc(var(--i) * 40deg)) translateZ(var(--r)); }
@@ -166,20 +172,16 @@ html:not(.motion) .stage-name { display: none; }
 .motion .adapt { padding: 0; background: var(--red); }
 .motion .scenes > .title { position: absolute; inset: 0; display: grid; align-content: center; padding: 0 var(--pad); font-size: min(13.1vw, calc(var(--s) * .3)); }
 .motion .rooms { display: block; margin: 0; }
-.motion .scenes { --pw: min(32vw, calc(var(--s) * .585)); }
-.motion .room { position: absolute; left: var(--x); top: var(--y); width: var(--pw); padding: calc(var(--pw) * .022); box-shadow: 0 1.2rem 3rem rgb(0 0 0 / .35); will-change: transform; }
+.motion .scenes { --pw: calc(min(32vw, var(--s) * .585) * var(--q, 1)); }
+.motion .room { position: absolute; left: var(--xl); top: var(--yl); width: var(--pw); padding: calc(var(--pw) * .022); box-shadow: 0 1.2rem 3rem rgb(0 0 0 / .35); will-change: transform; }
 .motion .room figcaption { font-size: calc(var(--pw) * .13); }
-/* en quinconce : deux en haut, deux en bas, tous entiers à l'écran */
-.motion .room:nth-child(1) { --x: 17%; --y: 27.5%; } .motion .room:nth-child(2) { --x: 39%; --y: 72.5%; }
-.motion .room:nth-child(3) { --x: 61%; --y: 27.5%; } .motion .room:nth-child(4) { --x: 83%; --y: 72.5%; }
+/* en quinconce, tous entiers à l'écran : positions calculées dans main.js selon le nombre de photos */
 @media (max-aspect-ratio: 1/1) {
-  .motion .scenes { --pw: min(62vw, calc(var(--s) * .325)); }
-  .motion .room:nth-child(odd) { --x: 34%; } .motion .room:nth-child(even) { --x: 66%; }
+  .motion .scenes { --pw: calc(min(62vw, var(--s) * .325) * var(--q, 1)); }
   /* chaque photo passe sous la précédente : les noms restent lisibles */
-  .motion .room:nth-child(1) { z-index: 4; } .motion .room:nth-child(2) { z-index: 3; } .motion .room:nth-child(3) { z-index: 2; }
-  .motion .room:nth-child(1) { --y: 15%; } .motion .room:nth-child(2) { --y: 38.3%; } .motion .room:nth-child(3) { --y: 61.7%; } .motion .room:nth-child(4) { --y: 85%; }
+  .motion .room { left: var(--xp); top: var(--yp); z-index: var(--z); }
   .motion .scenes > .title { font-size: min(18vw, calc(var(--s) * .2)); }
-  .motion .stage { --w: min(64vw, 41svh); --r: calc(var(--w) * 1.5); perspective: 900px; }
+  .motion .stage { --w: min(64vw, 41svh); --r: calc(var(--w) * 1.5 * var(--k, 1)); perspective: 900px; }
   .motion .stage .title { top: 6svh; padding: 0 var(--pad); font-size: min(18vw, 10.5svh); white-space: normal; }
   .motion .slices { top: 54%; }
   .motion .stage-name { font-size: min(18vw, 14svh); bottom: 4svh; }
@@ -192,15 +194,15 @@ html:not(.motion) .stage-name { display: none; }
 fieldset { border: 0; min-width: 0; }
 legend { font-size: clamp(1.5rem, 2.1vw, 2.2rem); letter-spacing: 0; margin-bottom: .7rem; }
 .opts { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
-.opts.hours { grid-template-columns: repeat(4, 1fr); }
-.opts label { position: relative; cursor: pointer; border: 3px solid var(--black); padding: .95rem 1.1rem; line-height: 1.3; transition: background .2s, color .2s; }
+.opts.hours { grid-template-columns: repeat(auto-fit, minmax(4.2rem, 1fr)); }
+.opts label { position: relative; cursor: pointer; border: 3px solid; padding: .95rem 1.1rem; line-height: 1.3; transition: background .2s, color .2s; }
 .opts input { position: absolute; opacity: 0; }
 .opts b { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .7rem; font-size: clamp(1.6rem, 2.4vw, 2.6rem); line-height: 1.1; letter-spacing: 0; }
 .opts.hours b { justify-content: center; }
 .opts em { font-style: normal; white-space: nowrap; color: var(--red); }
 .opts label:hover { background: var(--yellow); }
 .opts label:has(:checked) { background: var(--black); color: var(--white); }
-.opts label:has(:checked) em { color: var(--yellow); }
+.opts label:has(:checked) em { color: var(--prix, var(--yellow)); }
 .opts label:has(:focus-visible) { outline: 3px solid var(--red); outline-offset: 3px; }
 /* le prix, présenté comme une note */
 .bill { align-self: end; }
@@ -234,19 +236,35 @@ html:not(.motion) .reel { width: auto; overflow-x: auto; }
 .contact-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 50%; filter: saturate(1.5) contrast(1.15) brightness(1.1); }
 .contact-panel { padding: clamp(2.5rem, 4vw, 4rem) var(--pad); align-self: center; }
 .contact .title { font-size: clamp(3.2rem, min(6.3vw, 10svh), 8rem); }
+.contact .title b { font-weight: inherit; }
 .contact .title span { display: table; font-size: .73em; margin-top: .14em; padding: .1em .18em .06em; background: var(--black); color: var(--white); white-space: nowrap; }
 .brief { margin-top: clamp(1.6rem, 2.6vw, 2.8rem); }
 .brief p { font-weight: 700; font-size: 1.15rem; }
 .brief ul { display: flex; flex-wrap: wrap; gap: .25em; margin: .45rem 0 .6rem; font-weight: 900; font-stretch: 62%; text-transform: uppercase; line-height: 1; font-size: clamp(1.8rem, 2.7vw, 3.2rem); }
 .brief li { border: 3px solid var(--black); padding: .18em .35em .12em; }
 /* Instagram et e-mail : deux grands blocs sur toute la largeur */
-.links { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 3fr; }
+.links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; }
+.links li { flex: 1 1 auto; }
 .links a { height: 100%; display: flex; align-items: center; gap: .35em; padding: clamp(1.5rem, 2.8vw, 3rem) var(--pad); background: var(--black); color: var(--white); font-weight: 900; font-stretch: 62%; line-height: 1; letter-spacing: -.01em; font-size: clamp(2.4rem, 4.7vw, 6rem); transition: background .2s, color .2s; }
-.links li:last-child a { background: var(--white); color: var(--black); }
-.links a:hover, .links li:last-child a:hover { background: var(--red); color: var(--white); }
+.links li:nth-child(even) a { background: var(--white); color: var(--black); }
+.links a:hover, .links li:nth-child(even) a:hover { background: var(--red); color: var(--white); }
 .links svg { flex: none; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; transition: rotate .3s; }
 .links a:hover svg { rotate: -10deg; }
 .links small { display: block; font-size: max(1rem, .24em); font-weight: 600; font-stretch: 100%; letter-spacing: 0; margin-bottom: .3em; }
+
+/* rubriques ajoutées depuis l'espace admin */
+.libre { background: var(--black); color: var(--white); overflow: hidden; }
+.libre .title { font-size: clamp(3.2rem, 11vw, 12rem); overflow-wrap: anywhere; }
+.libre-corps { display: grid; gap: clamp(1.4rem, 3vw, 3rem); margin-top: clamp(1.4rem, 3vw, 3rem); align-items: start; }
+.libre-texte { max-width: 46ch; font-size: clamp(1.2rem, 1.7vw, 1.8rem); font-weight: 600; line-height: 1.35; white-space: pre-line; overflow-wrap: anywhere; }
+.libre-lien { display: inline-block; margin-top: 1.2em; padding: .42em .6em .36em; background: var(--lien-fond, var(--white)); color: var(--lien-texte, var(--black)); font-weight: 900; font-stretch: 62%; text-transform: uppercase; line-height: 1; font-size: clamp(1.6rem, 2.6vw, 3rem); transition: rotate .2s; }
+.libre-lien:hover { rotate: -2deg; }
+.libre-medias { display: flex; flex-wrap: wrap; gap: .6rem; }
+.libre-medias li { flex: 1 1 clamp(150px, 24vw, 420px); height: clamp(230px, 32vw, 560px); }
+.libre-medias button { display: block; width: 100%; height: 100%; }
+.libre-medias img, .libre-medias video { width: 100%; height: 100%; object-fit: cover; background: #000; }
+.libre-medias .entiere img, .libre-medias .entiere video { object-fit: contain; background: none; }
+@media (min-width: 901px) { .libre.cote .libre-corps { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } }
 
 /* mentions légales */
 .legal { background: var(--white); }
@@ -254,6 +272,7 @@ html:not(.motion) .reel { width: auto; overflow-x: auto; }
 .legal dl { margin-top: 3rem; }
 .legal dt { font-weight: 900; font-stretch: 62%; text-transform: uppercase; font-size: 2rem; line-height: 1; border-top: 3px solid var(--black); padding-top: 1rem; }
 .legal dd { max-width: 62ch; margin: .6rem 0 2.2rem; }
+.legal dd { white-space: pre-line; overflow-wrap: anywhere; }
 .legal dd a { text-decoration: underline; text-underline-offset: 4px; }
 
 .footer { background: var(--black); color: var(--white); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; padding: 1.8rem var(--pad); font-weight: 700; }
@@ -277,14 +296,14 @@ html:not(.motion) .reel { width: auto; overflow-x: auto; }
   .posters li:nth-child(n) { translate: none; scroll-snap-align: center; }
   .posters img { height: auto; min-height: 0; width: min(76vw, 420px); }
   .clients .title { font-size: 13.5vw; }
-  .clients-bg { grid-template-columns: 1fr; }
+  .clients-bg { grid-auto-flow: row; grid-auto-rows: 1fr; }
   .logos { --k: clamp(50px, 14.5vw, 96px); grid-template-columns: 1fr 1fr; gap: 2.8rem 1.4rem; }
   .adapt .title { font-size: 12.5vw; }
   .prices, .contact { grid-template-columns: minmax(0, 1fr); }
   .reel { --h: 46vw; } .reel:nth-child(2) { --h: 60vw; }
   .contact .title { font-size: 14.5vw; }
   .brief ul { font-size: 8vw; }
-  .links { grid-template-columns: 1fr; }
+  .links { display: grid; grid-template-columns: minmax(0, 1fr); }
   .links a { font-size: min(8.1vw, 3.6rem); padding-block: 1.5rem; }
   .more { font-size: clamp(1.7rem, 7.6vw, 4rem); }
   .contact-photo { min-height: 66vw; }

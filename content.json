@@ -1,4 +1,103 @@
 {
+  "general": {
+    "titre": "JAM ESSEC, les musiciens de l'ESSEC depuis 1980",
+    "description": "JAM, le groupe live des musiciens de l'ESSEC depuis 1980. Galas, soirées, festivals, événements d'entreprise.",
+    "partage": {
+      "image": "img/share.jpg"
+    },
+    "logo": {
+      "image": "img/logo-nav.webp",
+      "alt": "JAM ESSEC, accueil"
+    },
+    "icone": {
+      "image": "img/icone.png"
+    }
+  },
+  "couleurs": {
+    "noir": "#0b0b0b",
+    "blanc": "#ffffff",
+    "rouge": "#e3170a",
+    "jaune": "#ffd500"
+  },
+  "menu": [
+    {
+      "texte": "Tarifs",
+      "lien": "#tarifs"
+    },
+    {
+      "texte": "Contact",
+      "lien": "#contact"
+    }
+  ],
+  "rubriques": [
+    {
+      "id": "affiches",
+      "visible": true,
+      "fond": ""
+    },
+    {
+      "id": "photos",
+      "visible": true,
+      "fond": ""
+    },
+    {
+      "id": "live",
+      "visible": true,
+      "fond": ""
+    },
+    {
+      "id": "musiciens",
+      "visible": true,
+      "fond": ""
+    },
+    {
+      "id": "ambiances",
+      "visible": true,
+      "fond": ""
+    },
+    {
+      "id": "lieux",
+      "visible": true,
+      "fond": ""
+    },
+    {
+      "id": "tarifs",
+      "visible": true,
+      "fond": ""
+    },
+    {
+      "id": "contact",
+      "visible": true,
+      "fond": ""
+    }
+  ],
+  "textes": {
+    "accueil1": "JAM",
+    "accueil2": "ESSEC",
+    "affiches": "À l'affiche",
+    "photos": "En images",
+    "live": "En live depuis 1980",
+    "ecouter": "Écouter",
+    "couper": "Couper le son",
+    "musiciens": "Un effectif complet…",
+    "ambiances": "…pour s'adapter à tous les événements",
+    "lieux": "Ils ont récemment fait appel à JAM :",
+    "lieuxPlus": "Et bien d'autres encore !",
+    "tarifs": "Tarifs",
+    "tarifsStyle": "Quel style de concert ?",
+    "tarifsTemps": "Combien de temps ?",
+    "tarifsMateriel": "Et le matériel ?",
+    "tarifsTotal": "Total",
+    "tarifsNote": "Tout va à l'asso",
+    "tarifsDetail": "Les musiciens ne sont pas payés. L'argent sert au matériel et à la vie de l'association.",
+    "tarifsFin": "Prix indicatif",
+    "contact": "Besoin d'animation musicale ?",
+    "contactBandeau": "Contactez-nous",
+    "contactAvant": "Dites-nous",
+    "contactApres": "On s'occupe du reste",
+    "pied": "Mentions légales",
+    "fermer": "Fermer"
+  },
   "accueil": {
     "image": "img/cut-loop.webp?v=10",
     "alt": "Le groupe JAM au Loop, t-shirt de l'asso en main",
@@ -225,7 +324,18 @@
         "detail": "Transport compris",
         "prix": 200
       }
-    ]
+    ],
+    "heures": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "lignes": {
+      "concert": "Concert",
+      "transport": "Matériel et transport",
+      "surPlace": "Matériel déjà sur place"
+    }
   },
   "lieuxFond": [
     {
@@ -283,24 +393,16 @@
   ],
   "live": [
     {
-      "video": "video/cuivres.mp4",
-      "image": "video/cuivres.webp",
-      "alt": "saxophone, trombone et chant au milieu du public"
+      "video": "video/violet.mp4",
+      "image": "video/violet.webp",
+      "alt": "chant, piano et guitare sous les projecteurs",
+      "cadrage": "50% 62%"
     },
     {
-      "video": "video/rouge.mp4",
-      "image": "video/rouge.webp",
-      "alt": "chanteuse et guitariste sur scène"
-    },
-    {
-      "video": "video/bras.mp4",
-      "image": "video/bras.webp",
-      "alt": "musiciens bras levés devant la salle du gala"
-    },
-    {
-      "video": "video/braise.mp4",
-      "image": "video/braise.webp",
-      "alt": "guitare et basse sous les lumières rouges"
+      "video": "video/dore.mp4",
+      "image": "video/dore.webp",
+      "alt": "chanteuse, trompettiste et guitariste en concert",
+      "cadrage": "50% 58%"
     },
     {
       "video": "video/fete.mp4",
@@ -311,6 +413,53 @@
       "video": "video/louvre.mp4",
       "image": "video/louvre.webp",
       "alt": "guitare et chant"
+    }
+  ],
+  "contactListe": [
+    {
+      "texte": "la date"
+    },
+    {
+      "texte": "le lieu"
+    },
+    {
+      "texte": "l'ambiance"
+    }
+  ],
+  "liens": [
+    {
+      "type": "instagram",
+      "titre": "Instagram",
+      "texte": "@jam.essec",
+      "lien": "https://www.instagram.com/jam.essec/"
+    },
+    {
+      "type": "email",
+      "titre": "E-mail",
+      "texte": "jamsince1980@gmail.com",
+      "lien": "jamsince1980@gmail.com"
+    }
+  ],
+  "mentions": [
+    {
+      "titre": "Éditeur",
+      "texte": "JAM ESSEC, association étudiante des musiciens de l'ESSEC.\njamsince1980@gmail.com"
+    },
+    {
+      "titre": "Directeur de la publication",
+      "texte": "La présidence de l'association JAM ESSEC."
+    },
+    {
+      "titre": "Hébergeur",
+      "texte": "GitHub, Inc. (GitHub Pages)\n88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis\nhttps://support.github.com"
+    },
+    {
+      "titre": "Données personnelles",
+      "texte": "Le site n'a ni formulaire, ni cookie, ni mesure d'audience. Les polices viennent de Google Fonts : ce service et GitHub reçoivent l'adresse IP des visiteurs pour leur envoyer les fichiers."
+    },
+    {
+      "titre": "Images",
+      "texte": "Les photos et affiches appartiennent à JAM ESSEC et à leurs auteurs. Les logos appartiennent à leurs propriétaires. Vous apparaissez sur une photo et souhaitez qu'elle soit retirée ? Écrivez-nous."
     }
   ]
 }

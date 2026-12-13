@@ -10,51 +10,49 @@
   <meta property="og:image" content="https://magnus94800.github.io/jam-essec/img/share.jpg" />
   <meta name="theme-color" content="#e3170a" />
   <link rel="preload" as="image" href="img/cut-loop.webp?v=10" fetchpriority="high" />
-  <link rel="preload" as="fetch" href="content.json" crossorigin />
+  <script>window.JAM_CONTENU = window.parent === window && fetch("content.json", { cache: "no-cache" });</script>
   <link rel="icon" href="img/icone.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=35" />
+  <link rel="stylesheet" href="style.css?v=36" />
+  <style id="couleurs">:root{--black:#0b0b0b;--white:#ffffff;--red:#e3170a;--yellow:#ffd500}</style>
 </head>
 <body>
-<!-- Les photos, affiches et listes viennent de content.json. -->
+<!-- Tout le contenu vient de content.json, modifié depuis /admin/. Les textes ci-dessous sont mis à jour à chaque publication. -->
 
 <header class="nav">
-  <a href="#top" class="brand"><img src="img/logo-nav.webp" alt="JAM ESSEC, accueil" width="300" height="347" /></a>
-  <nav>
-    <a href="#tarifs">Tarifs</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <a href="#top" class="brand"><img data-content="general.logo" src="img/logo-nav.webp" alt="JAM ESSEC, accueil" width="300" height="347" /></a>
+  <nav data-list="menu"></nav>
 </header>
 
 <main>
 <section class="hero" id="top">
   <div class="shard" aria-hidden="true"></div>
-  <h1 class="logo" aria-label="JAM ESSEC"><span class="logo-jam">JAM</span><span class="logo-essec">ESSEC</span></h1>
+  <h1 class="logo" aria-label="JAM ESSEC"><span class="logo-jam" data-text="accueil1">JAM</span><span class="logo-essec" data-text="accueil2">ESSEC</span></h1>
   <img class="hero-cut sticker" data-content="accueil" alt="" />
 </section>
 
 <section class="affiches" id="affiches">
   <div class="run">
-    <h2 class="run-title">À l'affiche</h2>
+    <h2 class="run-title" data-text="affiches">À l'affiche</h2>
     <ul class="posters" data-list="affiches"></ul>
   </div>
 </section>
 
 <section class="photos" id="photos">
-  <h2 class="title">En images</h2>
+  <h2 class="title" data-text="photos">En images</h2>
   <div class="reels" id="reels"></div>
 </section>
 
 <section class="live" id="live">
-  <h2 class="title">En live depuis 1980</h2>
+  <h2 class="title" data-text="live">En live depuis 1980</h2>
   <ul class="strips" data-list="live"></ul>
 </section>
 
 <section class="band" id="musiciens">
   <div class="stage">
-    <h2 class="title">Un effectif complet…</h2>
+    <h2 class="title" data-text="musiciens">Un effectif complet…</h2>
     <ul class="slices" data-list="instruments"></ul>
     <p class="stage-name" aria-hidden="true"></p>
   </div>
@@ -62,32 +60,32 @@
 
 <section class="adapt" id="ambiances">
   <div class="scenes">
-    <h2 class="title">…pour s'adapter à tous les événements</h2>
+    <h2 class="title" data-text="ambiances">…pour s'adapter à tous les événements</h2>
     <div class="rooms" data-list="ambiances"></div>
   </div>
 </section>
 
 <section class="clients" id="lieux">
   <div class="clients-bg" data-list="lieuxFond" aria-hidden="true"></div>
-  <h2 class="title">Ils ont récemment fait appel à JAM&nbsp;:</h2>
+  <h2 class="title" data-text="lieux">Ils ont récemment fait appel à JAM&nbsp;:</h2>
   <ul class="logos" data-list="lieux"></ul>
-  <p class="more"><i></i><span>Et bien d'autres encore&nbsp;!</span><i></i></p>
+  <p class="more"><i></i><span data-text="lieuxPlus">Et bien d'autres encore&nbsp;!</span><i></i></p>
 </section>
 
 <section class="prices" id="tarifs">
   <form class="quote" id="quote">
-    <h2 class="title">Tarifs</h2>
-    <fieldset><legend>Quel style de concert&nbsp;?</legend><div class="opts" id="q-formules"></div></fieldset>
-    <fieldset><legend>Combien de temps&nbsp;?</legend><div class="opts hours" id="q-heures"></div></fieldset>
-    <fieldset><legend>Et le matériel&nbsp;?</legend><div class="opts" id="q-materiel"></div></fieldset>
+    <h2 class="title" data-text="tarifs">Tarifs</h2>
+    <fieldset><legend data-text="tarifsStyle">Quel style de concert&nbsp;?</legend><div class="opts" id="q-formules"></div></fieldset>
+    <fieldset><legend data-text="tarifsTemps">Combien de temps&nbsp;?</legend><div class="opts hours" id="q-heures"></div></fieldset>
+    <fieldset><legend data-text="tarifsMateriel">Et le matériel&nbsp;?</legend><div class="opts" id="q-materiel"></div></fieldset>
   </form>
   <div class="bill">
     <dl id="q-lines"></dl>
-    <p class="bill-total"><span>Total</span> <output id="q-total" form="quote"></output></p>
+    <p class="bill-total"><span data-text="tarifsTotal">Total</span> <output id="q-total" form="quote"></output></p>
     <div class="bill-note">
-      <p class="bill-big">Tout va à l'asso</p>
-      <p>Les musiciens ne sont pas payés. L'argent sert au matériel et à la vie de l'association.</p>
-      <p class="bill-small">Prix indicatif</p>
+      <p class="bill-big" data-text="tarifsNote">Tout va à l'asso</p>
+      <p data-text="tarifsDetail">Les musiciens ne sont pas payés. L'argent sert au matériel et à la vie de l'association.</p>
+      <p class="bill-small" data-text="tarifsFin">Prix indicatif</p>
     </div>
   </div>
 </section>
@@ -96,32 +94,29 @@
 
 <section class="contact" id="contact">
   <div class="contact-panel">
-    <h2 class="title">Besoin d'animation musicale&nbsp;? <span>Contactez-nous</span></h2>
+    <h2 class="title"><b data-text="contact">Besoin d'animation musicale&nbsp;?</b> <span data-text="contactBandeau">Contactez-nous</span></h2>
     <div class="brief">
-      <p>Dites-nous</p>
-      <ul><li>la date</li><li>le lieu</li><li>l'ambiance</li></ul>
-      <p>On s'occupe du reste</p>
+      <p data-text="contactAvant">Dites-nous</p>
+      <ul data-list="contactListe"></ul>
+      <p data-text="contactApres">On s'occupe du reste</p>
     </div>
   </div>
   <div class="contact-photo"><img data-content="contact" alt="" /></div>
-  <ul class="links">
-    <li><a href="https://www.instagram.com/jam.essec/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.3" cy="6.7" r=".6"/></svg><span><small>Instagram</small>@jam.essec</span></a></li>
-    <li><a href="mailto:jamsince1980@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="1.5"/><path d="m2.5 6 9.5 7.5L21.5 6"/></svg><span><small>E-mail</small>jamsince1980@gmail.com</span></a></li>
-  </ul>
+  <ul class="links" data-list="liens"></ul>
 </section>
 </main>
 
 <footer class="footer">
-  <a href="mentions-legales.html">Mentions légales</a>
+  <a href="mentions-legales.html" data-text="pied">Mentions légales</a>
 </footer>
 
 <dialog class="zoom" aria-label="Image en grand">
-  <button type="button" class="zoom-close">Fermer</button>
+  <button type="button" class="zoom-close" data-text="fermer">Fermer</button>
   <img alt="" />
 </dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="main.js?v=27"></script>
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="main.js?v=28"></script>
 </body>
 </html>
